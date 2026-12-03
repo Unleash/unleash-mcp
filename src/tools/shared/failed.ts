@@ -10,6 +10,9 @@ export const failed = z.object({
 
 export type Failed = z.infer<typeof failed>;
 
+export const isFailed = (value: unknown): value is Failed =>
+  typeof value === 'object' && value !== null && 'kind' in value && (value as Failed).kind === 'failed';
+
 export const toFailedToolResult = (result: Failed) => ({ isError: true, ...toToolResult({ result }) });
 
 // Unleash puts the useful error messages in `details`, which the OpenAPI spec omits.

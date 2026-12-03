@@ -1,5 +1,5 @@
 import type { UnleashClient } from '../../../unleash/client.ts';
-import type { Failed } from '../failed.ts';
+import { type Failed, isFailed } from '../failed.ts';
 import { createFlag, type EnsuredFlag, environmentStateIn, type FlagOptions, readFlag } from './flag.ts';
 
 /** `whenMissing` is what a missing flag is created with: by default an untyped flag, as the Unleash UI does. */
@@ -15,7 +15,7 @@ export const ensureFlag = async (
   if (found.kind === 'failed') return found;
   if (found.kind === 'found') {
     const current = environmentStateIn(found.environments, input.environment);
-    return 'kind' in current ? current : { kind: 'found', ...current };
+    return isFailed(current) ? current : { kind: 'found', ...current };
   }
   const created = await createFlag(unleash, { project, name: input.flag, ...input.whenMissing });
   if (created.kind === 'failed') return created;

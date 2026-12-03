@@ -1,7 +1,7 @@
 import type { components } from '../../unleash/api.d.ts';
 import type { UnleashClient } from '../../unleash/client.ts';
 import { toConstraint } from '../shared/constraint.ts';
-import { type Failed, toFailed } from '../shared/failed.ts';
+import { type Failed, isFailed, toFailed } from '../shared/failed.ts';
 import type { EvaluateInput, EvaluateQuery } from './evaluateInput.ts';
 import type {
   Blocker,
@@ -39,7 +39,7 @@ const evaluate = async (
   { flag, environment, context }: EvaluateQuery,
 ): Promise<EvaluateResult> => {
   const evaluated = await readPlaygroundFeature(unleash, fallback, { flag, environment, context });
-  if ('kind' in evaluated) return { ...evaluated, flag, environment };
+  if (isFailed(evaluated)) return { ...evaluated, flag, environment };
   const { isEnabled, isEnabledInCurrentEnvironment, hasUnsatisfiedDependency, strategies, variant } = evaluated;
   const blockedBy: Blocker[] = [
     ...(isEnabledInCurrentEnvironment ? [] : ['environment' as const]),
@@ -75,7 +75,7 @@ const readPlaygroundFeature = async (
   if (evaluated.response.ok && evaluated.data) return evaluated.data.feature;
   if (evaluated.response.status !== 404) return toFailed(evaluated);
   const features = await fallback(environment, context);
-  if ('kind' in features) return features;
+  if (isFailed(features)) return features;
   const feature = features.find(({ name }) => name === flag);
   return (
     feature ?? { kind: 'failed', status: 404, name: 'NotFoundError', reasons: [`Could not find feature flag ${flag}`] }
