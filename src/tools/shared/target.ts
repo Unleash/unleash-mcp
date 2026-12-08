@@ -24,7 +24,11 @@ export const isSingleValueOperator = (operator: string) =>
 
 // Reads take what Unleash stored, which can hold several values for any operator.
 export const storedConstraint = z.strictObject({
-  field: z.string().describe('Context field name, as a context fields search returns it, e.g. userId, email, appName'),
+  field: z
+    .string()
+    .describe(
+      'Context field name, as a context fields search returns it, e.g. userId, email, appName, or currentTime with DATE_AFTER or DATE_BEFORE for a date and time',
+    ),
   operator: z
     .enum([...multiValueOperators, ...singleValueOperators])
     .describe('How the field is compared with the values'),
