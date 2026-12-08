@@ -3291,9 +3291,10 @@ export interface paths {
             cookie?: never;
         };
         /**
+         * Get invoices
          * @description ![Unleash Enterprise](/enterprise/openapi-static/Enterprise.svg) **Enterprise feature**
          *
-         *     undefined
+         *     Returns a list of invoices for the instance. Each invoice includes the formatted amount, payment status, due date, and links to the invoice and its PDF.
          */
         get: operations["getInvoices"];
         put?: never;
@@ -3312,9 +3313,10 @@ export interface paths {
             cookie?: never;
         };
         /**
+         * Get detailed invoices
          * @description ![Unleash Enterprise](/enterprise/openapi-static/Enterprise.svg) **Enterprise feature**
          *
-         *     undefined
+         *     Returns a detailed list of invoices for the instance, including the plan price and currency, and line items with consumption data for each invoice.
          */
         get: operations["getDetailedInvoices"];
         put?: never;
@@ -3831,6 +3833,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/playground/features/{featureName}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * [BETA] Evaluate a single feature flag against an Unleash context in an environment.
+         * @description **[BETA]** This API is in beta state, which means it may change or be removed in the future.
+         *
+         *     Use the provided `context` and `environment` to evaluate a single feature flag on this Unleash instance. The project is resolved from the flag name. Returns what the flag evaluates to, together with the input parameters that were provided.
+         */
+        post: operations["evaluateFeature"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/metrics/unknown-flags": {
         parameters: {
             query?: never;
@@ -3871,7 +3895,7 @@ export interface paths {
         post: operations["createApplication"];
         /**
          * Delete an application
-         * @description Delete the application specified in the request URL. Returns 200 OK if the application was successfully deleted or if it didn't exist
+         * @description Delete the application specified in the request URL. Returns 200 OK if the application was successfully deleted or if it didn't exist. Returns 400 Bad Request if an API token is linked to the application.
          */
         delete: operations["deleteApplication"];
         options?: never;
@@ -4094,7 +4118,7 @@ export interface paths {
         put?: never;
         /**
          * Create a new personal access token (PAT) for the current user.
-         * @description Creates a new [personal access token](https://docs.getunleash.io/concepts/api-tokens-and-client-keys#personal-access-tokens (PAT) belonging to the current user.
+         * @description Creates a new [personal access token](https://docs.getunleash.io/concepts/api-tokens-and-client-keys#personal-access-tokens) (PAT) belonging to the current user.
          */
         post: operations["createPat"];
         delete?: never;
@@ -4363,6 +4387,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/tags/{type}/{value}/rename": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Rename a tag.
+         * @description Change the value of a tag. Every feature flag that has the tag gets the new value. If a tag with the new value already exists, the two are merged.
+         */
+        post: operations["renameTag"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/tag-types": {
         parameters: {
             query?: never;
@@ -4430,6 +4474,26 @@ export interface paths {
          * @description Deletes a tag type. If any features have tags of this type, those tags will be deleted.
          */
         delete: operations["deleteTagType"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/tag-types/{name}/values": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the values of a tag type with their usage
+         * @description Get a page of the values of a tag type, sorted by value, with how many active and archived flags use each value. Flags in projects the user cannot access are not counted.
+         */
+        get: operations["getTagValuesWithUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -4518,7 +4582,7 @@ export interface paths {
         };
         /**
          * Get API tokens
-         * @description Retrieves all API tokens that exist in the Unleash instance.
+         * @description Retrieves all API tokens that exist in the Unleash instance. Use `appName` to get only the tokens linked to an application.
          */
         get: operations["getAllApiTokens"];
         put?: never;
@@ -4611,7 +4675,13 @@ export interface paths {
          * @description Deletes users present in the id list passed in
          */
         post: operations["deleteInactiveUsers"];
-        delete?: never;
+        /**
+         * [BETA] Deletes inactive users
+         * @description **[BETA]** This API is in beta state, which means it may change or be removed in the future.
+         *
+         *     Deletes all inactive users. An inactive user is a user that has not logged in in the last 180 days
+         */
+        delete: operations["bulkDeleteInactiveUsers"];
         options?: never;
         head?: never;
         patch?: never;
@@ -6279,7 +6349,8 @@ export interface paths {
         };
         /**
          * Get strategy segments
-         * @description Retrieve all segments that are referenced by the specified strategy. Returns an empty list of segments if the strategy ID doesn't exist.
+         * @deprecated
+         * @description Retrieve all segments that are referenced by the specified strategy. Returns an empty list of segments if the strategy ID doesn't exist. This endpoint is deprecated. Get segments for a strategy via the regular strategy get endpoints.
          */
         get: operations["getSegmentsByStrategyId"];
         put?: never;
@@ -6301,7 +6372,8 @@ export interface paths {
         put?: never;
         /**
          * Update strategy segments
-         * @description Sets the segments of the strategy specified to be exactly the ones passed in the payload. Any segments that were used by the strategy before will be removed if they are not in the provided list of segments.
+         * @deprecated
+         * @description Sets the segments of the strategy specified to be exactly the ones passed in the payload. Any segments that were used by the strategy before will be removed if they are not in the provided list of segments. This endpoint is deprecated. Update segments belonging to a strategy via the regular strategy update endpoints.
          */
         post: operations["updateFeatureStrategySegments"];
         delete?: never;
@@ -6712,28 +6784,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/playground/features/{featureName}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * [ALPHA] Evaluate a single feature flag against an Unleash context in an environment.
-         * @description **[ALPHA]** This API is in alpha state, which means it may change or be removed in the future.
-         *
-         *     Use the provided `context` and `environment` to evaluate a single feature flag on this Unleash instance. The project is resolved from the flag name. Returns what the flag evaluates to, together with the input parameters that were provided.
-         */
-        post: operations["evaluateFeature"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -7034,6 +7084,27 @@ export interface components {
              * @example true
              */
             environmentIndependent?: boolean;
+            /** @description This is an experimental property. It may change or be removed as we work on it. Please don't depend on it yet. Splits the configuration form of this addon type into sections, which the admin UI shows as steps. */
+            sections?: {
+                /**
+                 * @description Identifies the section.
+                 * @example connection
+                 */
+                id: string;
+                /**
+                 * @description The title of the section.
+                 * @example Connection
+                 */
+                title: string;
+                /**
+                 * @description The fields in the section, in order: parameter names, and the built-in fields `events`, `projects` and `environments`.
+                 * @example [
+                 *       "url",
+                 *       "authorization"
+                 *     ]
+                 */
+                fields: string[];
+            }[];
             /** @description A list of alerts to display to the user when installing addons of this type. */
             alerts?: {
                 /**
@@ -7509,6 +7580,11 @@ export interface components {
         /** @description An overview of an [Unleash API token](https://docs.getunleash.io/concepts/api-tokens-and-client-keys). */
         apiTokenSchema: {
             /**
+             * @description The immutable appName of the explicitly associated Application, when configured.
+             * @example checkout-service
+             */
+            appName?: string;
+            /**
              * @description The token used for authentication.
              * @example project:environment.xyzrandomstring
              */
@@ -7577,6 +7653,25 @@ export interface components {
             /** @description A list of Unleash API tokens. */
             tokens: components["schemas"]["apiTokenSchema"][];
         };
+        /** @description An application that was created in Unleash. */
+        applicationCreatedSchema: {
+            /**
+             * @description The name SDKs report and tokens link to.
+             * @example checkout-service
+             */
+            appName: string;
+            /**
+             * @description What the application does.
+             * @example Payment and basket service
+             */
+            description: string | null;
+            /**
+             * Format: date-time
+             * @description When the application was created.
+             * @example 2026-11-20T09:12:00.000Z
+             */
+            createdAt: string;
+        };
         /** @description Data about an application environment instances that are connected to Unleash via an SDK. */
         applicationEnvironmentInstancesSchema: {
             /** @description A list of instances */
@@ -7622,6 +7717,85 @@ export interface components {
              *     ]
              */
             outdatedSdks: string[];
+        };
+        /** @description How many times an application evaluated feature flags, per environment and time bucket. */
+        applicationEvaluationsSchema: {
+            /** @description One entry per environment and time bucket that has evaluations. Buckets are one hour wide for the last 48 hours and one day wide further back. */
+            evaluations: {
+                /**
+                 * @description The environment the evaluations were reported in
+                 * @example production
+                 */
+                environment: string;
+                /**
+                 * Format: date-time
+                 * @description The start of the time bucket
+                 * @example 2026-12-01T10:00:00.000Z
+                 */
+                timestamp: string;
+                /**
+                 * @description The number of flag evaluations in the bucket, enabled and disabled results together
+                 * @example 1520
+                 */
+                count: number;
+            }[];
+        };
+        /** @description The feature flags an application evaluated in the last 24 hours. */
+        applicationFlagsSchema: {
+            /** @description One entry per flag the application reported evaluations for. Flags in projects the caller cannot access are left out. */
+            flags: {
+                /**
+                 * @description The name of the flag
+                 * @example new-checkout
+                 */
+                name: string;
+                /**
+                 * @description The id of the project the flag is in
+                 * @example default
+                 */
+                project: string;
+                /**
+                 * @description How many times the flag evaluated to enabled
+                 * @example 760
+                 */
+                yes: number;
+                /**
+                 * @description How many times the flag evaluated to disabled
+                 * @example 240
+                 */
+                no: number;
+                /**
+                 * Format: date-time
+                 * @description The start of the last hour the application reported evaluations of the flag in
+                 * @example 2026-12-03T10:00:00.000Z
+                 */
+                lastSeenAt: string;
+                /**
+                 * @description Whether the flag is archived
+                 * @example false
+                 */
+                archived: boolean;
+                /**
+                 * @description Whether the flag is marked as stale
+                 * @example false
+                 */
+                stale: boolean;
+            }[];
+            /**
+             * @description How many flags match, across all pages
+             * @example 42
+             */
+            total: number;
+            /**
+             * @description The page size that was applied
+             * @example 25
+             */
+            limit: number;
+            /**
+             * @description How many flags were skipped
+             * @example 0
+             */
+            offset: number;
         };
         /** @description Data about an application environment */
         applicationOverviewEnvironmentSchema: {
@@ -7796,7 +7970,7 @@ export interface components {
              */
             stale: boolean;
         };
-        /** @description A batch of metrics accumulated by Edge (or other compatible applications). Includes both application registrations as well usage metrics from clients */
+        /** @description A batch of application registrations and usage metrics accumulated by Edge or another compatible client. Entries with invalid application names are discarded individually. Other entries continue to be processed. */
         bulkMetricsSchema: {
             /** @description A list of applications registered by an Unleash SDK */
             applications: components["schemas"]["bulkRegistrationSchema"][];
@@ -7824,8 +7998,8 @@ export interface components {
                 instanceId: string;
             }[];
             /**
-             * @description The name of the application that is evaluating toggles
-             * @example Ingress load balancer
+             * @description Application names must contain 1–255 Unicode code points and cannot be blank or contain NUL or unpaired UTF-16 surrogates. Punctuation is allowed. Bulk telemetry skips items with invalid application names.
+             * @example checkout-service
              */
             appName: string;
             /**
@@ -7913,8 +8087,8 @@ export interface components {
         /** @description A client application is an instance of one of our SDKs */
         clientApplicationSchema: {
             /**
-             * @description An identifier for the app that uses the sdk, should be static across SDK restarts
-             * @example example-app
+             * @description Application names must contain 1–255 Unicode code points and cannot be blank or contain NUL or unpaired UTF-16 surrogates. Punctuation is allowed. Bulk telemetry skips items with invalid application names.
+             * @example checkout-service
              */
             appName: string;
             /**
@@ -7984,6 +8158,11 @@ export interface components {
              * @example new.payment.flow.stripe
              */
             name: string;
+            /**
+             * @description What kind of feature flag is this. Refer to the documentation on [feature flag types](https://docs.getunleash.io/concepts/feature-flags#feature-flag-types) for more information
+             * @example release
+             */
+            type?: string;
             /**
              * @description Whether the feature flag is enabled for the current API key or not. This is ANDed with the evaluation results of the strategies list, so if this is false, the evaluation result will always be false
              * @example true
@@ -8096,8 +8275,8 @@ export interface components {
              */
             featureName: string;
             /**
-             * @description The name of the application the SDK is being used in
-             * @example accounting
+             * @description Application names must contain 1–255 Unicode code points and cannot be blank or contain NUL or unpaired UTF-16 surrogates. Punctuation is allowed. Bulk telemetry skips items with invalid application names.
+             * @example checkout-service
              */
             appName: string;
             /**
@@ -8135,8 +8314,8 @@ export interface components {
         /** @description Client usage metrics, accumulated in buckets of hour by hour by default */
         clientMetricsSchema: {
             /**
-             * @description The name of the application that is evaluating toggles
-             * @example insurance-selector
+             * @description Application names must contain 1–255 Unicode code points and cannot be blank or contain NUL or unpaired UTF-16 surrogates. Punctuation is allowed. Bulk telemetry skips items with invalid application names.
+             * @example checkout-service
              */
             appName: string;
             /**
@@ -8404,6 +8583,21 @@ export interface components {
              * @example token-64522
              */
             tokenName: string;
+            /** @example checkout-service */
+            appName?: string;
+        };
+        /** @description An application to create before any SDK reports it. */
+        createApplicationRequestSchema: {
+            /**
+             * @description The name SDKs report and tokens link to. It can never change. Letters, digits, `.`, `_`, `~` and `-`, starting with a letter or digit.
+             * @example checkout-service
+             */
+            appName: string;
+            /**
+             * @description What the application does.
+             * @example Payment and basket service
+             */
+            description?: string;
         };
         /** @description Reported application information from Unleash SDKs */
         createApplicationSchema: {
@@ -8540,7 +8734,7 @@ export interface components {
              */
             impressionData?: boolean;
             /** @description Tags to add to the feature. */
-            tags?: components["schemas"]["tagSchema"][];
+            tags?: components["schemas"]["tagRequestSchema"][];
         };
         /** @description Create a strategy configuration in a feature */
         createFeatureStrategySchema: {
@@ -8751,7 +8945,7 @@ export interface components {
                 required?: boolean;
             }[];
         };
-        /** @description This is an experimental property. It may change or be removed as we work on it. Please don't depend on it yet. A strategy variant allows you to attach any data to strategies instead of only returning `true`/`false`. Strategy variants take precedence over feature variants. */
+        /** @description Strategy variants allow you to attach any data to strategies instead of only returning `true`/`false`. Strategy variants take precedence over environment-level variants. */
         createStrategyVariantSchema: {
             /**
              * @description The variant name. Must be unique for this feature flag
@@ -8801,7 +8995,8 @@ export interface components {
              */
             type: string;
             /**
-             * @description The hexadecimal color code for the tag type.
+             * @deprecated
+             * @description Deprecated: this value is ignored. A tag gets its color from its tag type.
              * @example #FFFFFF
              */
             color?: string | null;
@@ -9157,7 +9352,7 @@ export interface components {
              * @example feature-created
              * @enum {string}
              */
-            type: "application-created" | "feature-created" | "feature-deleted" | "feature-updated" | "feature-metadata-updated" | "feature-variants-updated" | "feature-environment-variants-updated" | "feature-project-change" | "feature-archived" | "feature-revived" | "feature-import" | "feature-tagged" | "feature-tag-import" | "feature-strategy-update" | "feature-strategy-add" | "feature-strategy-remove" | "feature-type-updated" | "feature-completed" | "feature-uncompleted" | "feature-link-added" | "feature-link-removed" | "feature-link-updated" | "strategy-order-changed" | "feature-untagged" | "feature-stale-on" | "feature-stale-off" | "drop-features" | "feature-environment-enabled" | "feature-environment-disabled" | "strategy-created" | "strategy-deleted" | "strategy-deprecated" | "strategy-reactivated" | "strategy-updated" | "strategy-import" | "drop-strategies" | "context-field-created" | "context-field-updated" | "context-field-deleted" | "project-access-added" | "project-access-user-roles-updated" | "project-access-group-roles-updated" | "project-access-user-roles-deleted" | "project-access-group-roles-deleted" | "project-access-updated" | "project-created" | "project-updated" | "project-deleted" | "project-archived" | "project-revived" | "project-import" | "project-user-added" | "project-user-removed" | "project-user-role-changed" | "project-group-added" | "role-created" | "role-updated" | "role-deleted" | "drop-projects" | "tag-created" | "tag-deleted" | "tag-updated" | "tag-import" | "drop-tags" | "tag-type-created" | "tag-type-deleted" | "tag-type-updated" | "tag-type-import" | "drop-tag-types" | "addon-config-created" | "addon-config-updated" | "addon-config-deleted" | "db-pool-update" | "user-created" | "user-updated" | "user-deleted" | "drop-environments" | "environment-import" | "environment-created" | "environment-updated" | "environment-deleted" | "segment-created" | "segment-updated" | "segment-deleted" | "group-created" | "group-updated" | "group-deleted" | "group-user-added" | "group-user-removed" | "setting-created" | "setting-updated" | "setting-deleted" | "client-metrics" | "client-register" | "pat-created" | "pat-deleted" | "service-account-token-created" | "service-account-token-deleted" | "public-signup-token-created" | "public-signup-token-user-added" | "public-signup-token-updated" | "change-request-created" | "change-request-discarded" | "change-added" | "change-discarded" | "change-edited" | "change-request-rejected" | "change-request-approved" | "change-request-approval-added" | "change-request-cancelled" | "change-request-sent-to-review" | "change-request-schedule-suspended" | "change-request-applied" | "change-request-scheduled" | "change-request-scheduled-application-success" | "change-request-scheduled-application-failure" | "change-request-configuration-updated" | "api-token-created" | "api-token-updated" | "api-token-deleted" | "feature-favorited" | "feature-unfavorited" | "project-favorited" | "project-unfavorited" | "features-exported" | "features-imported" | "service-account-created" | "service-account-deleted" | "service-account-updated" | "feature-potentially-stale-on" | "feature-dependency-added" | "feature-dependency-removed" | "feature-dependencies-removed" | "banner-created" | "banner-updated" | "banner-deleted" | "safeguard-changed" | "safeguard-deleted" | "safeguard-triggered" | "release-plan-progressions-resumed" | "release-plan-progressions-paused" | "project-environment-added" | "project-environment-removed" | "default-strategy-updated" | "segment-import" | "signal-endpoint-created" | "signal-endpoint-updated" | "signal-endpoint-deleted" | "signal-endpoint-token-created" | "signal-endpoint-token-updated" | "signal-endpoint-token-deleted" | "actions-created" | "actions-updated" | "actions-deleted" | "release-plan-template-created" | "release-plan-template-updated" | "release-plan-template-deleted" | "release-plan-template-archived" | "release-plan-added" | "release-plan-removed" | "release-plan-milestone-started" | "milestone-progression-created" | "milestone-progression-updated" | "milestone-progression-deleted" | "milestone-progression-changed" | "user-preference-updated" | "scim-users-deleted" | "scim-groups-deleted" | "cdn-token-created" | "change-request-requested-approvers-updated" | "impact-metric-created" | "impact-metric-updated" | "impact-metric-deleted" | "user-access-request-registered" | "user-access-request-approved" | "user-access-request-rejected" | "remote-mcp-server-settings-updated";
+            type: "application-created" | "feature-created" | "feature-deleted" | "feature-updated" | "feature-metadata-updated" | "feature-variants-updated" | "feature-environment-variants-updated" | "feature-project-change" | "feature-archived" | "feature-revived" | "feature-import" | "feature-tagged" | "feature-tag-import" | "feature-strategy-update" | "feature-strategy-add" | "feature-strategy-remove" | "feature-type-updated" | "feature-completed" | "feature-uncompleted" | "feature-link-added" | "feature-link-removed" | "feature-link-updated" | "feature-payload-schema-updated" | "feature-payload-schema-deleted" | "strategy-order-changed" | "feature-untagged" | "feature-stale-on" | "feature-stale-off" | "drop-features" | "feature-environment-enabled" | "feature-environment-disabled" | "strategy-created" | "strategy-deleted" | "strategy-deprecated" | "strategy-reactivated" | "strategy-updated" | "strategy-import" | "drop-strategies" | "context-field-created" | "context-field-updated" | "context-field-deleted" | "project-access-added" | "project-access-user-roles-updated" | "project-access-group-roles-updated" | "project-access-user-roles-deleted" | "project-access-group-roles-deleted" | "project-access-updated" | "project-created" | "project-updated" | "project-deleted" | "project-archived" | "project-revived" | "project-import" | "project-user-added" | "project-user-removed" | "project-user-role-changed" | "project-group-added" | "role-created" | "role-updated" | "role-deleted" | "drop-projects" | "tag-created" | "tag-deleted" | "tag-updated" | "tag-import" | "drop-tags" | "tag-type-created" | "tag-type-deleted" | "tag-type-updated" | "tag-type-import" | "drop-tag-types" | "addon-config-created" | "addon-config-updated" | "addon-config-deleted" | "db-pool-update" | "user-created" | "user-updated" | "user-deleted" | "drop-environments" | "environment-import" | "environment-created" | "environment-updated" | "environment-deleted" | "segment-created" | "segment-updated" | "segment-deleted" | "group-created" | "group-updated" | "group-deleted" | "group-user-added" | "group-user-removed" | "setting-created" | "setting-updated" | "setting-deleted" | "client-metrics" | "client-register" | "pat-created" | "pat-deleted" | "service-account-token-created" | "service-account-token-deleted" | "public-signup-token-created" | "public-signup-token-user-added" | "public-signup-token-updated" | "change-request-created" | "change-request-discarded" | "change-added" | "change-discarded" | "change-edited" | "change-request-rejected" | "change-request-approved" | "change-request-approval-added" | "change-request-cancelled" | "change-request-sent-to-review" | "change-request-schedule-suspended" | "change-request-applied" | "change-request-scheduled" | "change-request-scheduled-application-success" | "change-request-scheduled-application-failure" | "change-request-configuration-updated" | "api-token-created" | "api-token-updated" | "api-token-deleted" | "feature-favorited" | "feature-unfavorited" | "project-favorited" | "project-unfavorited" | "features-exported" | "features-imported" | "service-account-created" | "service-account-deleted" | "service-account-updated" | "feature-potentially-stale-on" | "feature-dependency-added" | "feature-dependency-removed" | "feature-dependencies-removed" | "banner-created" | "banner-updated" | "banner-deleted" | "safeguard-changed" | "safeguard-deleted" | "safeguard-triggered" | "release-plan-progressions-resumed" | "release-plan-progressions-paused" | "project-environment-added" | "project-environment-removed" | "default-strategy-updated" | "segment-import" | "signal-endpoint-created" | "signal-endpoint-updated" | "signal-endpoint-deleted" | "signal-endpoint-token-created" | "signal-endpoint-token-updated" | "signal-endpoint-token-deleted" | "actions-created" | "actions-updated" | "actions-deleted" | "release-plan-template-created" | "release-plan-template-updated" | "release-plan-template-deleted" | "release-plan-template-archived" | "release-plan-added" | "release-plan-removed" | "release-plan-milestone-started" | "milestone-progression-created" | "milestone-progression-updated" | "milestone-progression-deleted" | "milestone-progression-changed" | "user-preference-updated" | "scim-users-deleted" | "scim-groups-deleted" | "cdn-token-created" | "change-request-requested-approvers-updated" | "impact-metric-created" | "impact-metric-updated" | "impact-metric-deleted" | "user-access-request-registered" | "user-access-request-approved" | "user-access-request-rejected" | "remote-mcp-server-settings-updated";
             /**
              * @description Which user created this event
              * @example johndoe
@@ -9224,6 +9419,12 @@ export interface components {
              * @example 192.168.1.1
              */
             ip?: string | null;
+            /**
+             * @description How the change was authenticated: `personal` for a personal access token, `service-account` for a service account token, `mcp` for a token created by signing in to the remote MCP server. Left out when it was not recorded. This is an experimental field and may change.
+             * @example mcp
+             * @enum {string}
+             */
+            authMethod?: "personal" | "service-account" | "mcp";
             /**
              * @description The type of transaction group this event belongs to, if applicable.
              * @example change-request
@@ -9921,12 +10122,21 @@ export interface components {
                  */
                 feature?: string;
             }[];
-            /** @description The JSON Schema document, draft 2020-12, that describes the variant payloads of the flag. Absent when the flag has none. This is an experimental field and may change. */
+            /** @description The JSON Schema document, draft 2020-12, that describes the variant payloads of the flag. Absent when the flag has none. Only present on Unleash Enterprise. This is an experimental field and may change. */
             payloadSchema?: {
                 [key: string]: unknown;
             };
-        } & {
-            [key: string]: unknown;
+            /**
+             * @description The lifetime of this flag in days. If the value is `0`, the flag is expected to be permanent. Absent when the flag uses the lifetime of its feature type. This is an experimental field and may change.
+             * @example 40
+             */
+            lifetimeDays?: number;
+            /**
+             * Format: date-time
+             * @description The date the flag is expected to reach the end of its lifetime. `null` if the flag is permanent. This is an experimental field and may change.
+             * @example 2026-11-16T14:34:12.123Z
+             */
+            expectedLifetimeEndsAt?: string | null;
         };
         /** @description A detailed description of the feature environment */
         featureSearchEnvironmentSchema: {
@@ -10293,7 +10503,7 @@ export interface components {
             featureName: string;
             /** @description Last hour statistics. Accumulated per feature per environment. Contains counts for evaluations to true (yes) and to false (no) */
             lastHourUsage: components["schemas"]["featureEnvironmentMetricsSchema"][];
-            /** @description Total usage per environment, accumulated over the metrics retention period and sorted by environment name. This is an experimental field and may change */
+            /** @description Total usage per environment, accumulated over the metrics retention period and sorted by environment name. */
             totalUsage?: components["schemas"]["featureEnvironmentTotalUsageSchema"][];
             /**
              * @description A list of applications seen using this feature
@@ -10394,7 +10604,10 @@ export interface components {
         };
         /** @description Frontend SDK client registration information */
         frontendApiClientSchema: {
-            /** @description Name of the application using Unleash */
+            /**
+             * @description Application names must contain 1–255 Unicode code points and cannot be blank or contain NUL or unpaired UTF-16 surrogates. Punctuation is allowed. Bulk telemetry skips items with invalid application names.
+             * @example checkout-service
+             */
             appName: string;
             /** @description Instance id for this application (typically hostname, podId or similar) */
             instanceId?: string;
@@ -11600,6 +11813,12 @@ export interface components {
              * @enum {string}
              */
             expiryWarning?: "expires-soon" | "expired";
+            /**
+             * @description The token's type: `personal` for a PAT a user created, `service-account` for a service account token, `mcp` for a token created by signing in to the remote MCP server. `null` when the type is not known.
+             * @example mcp
+             * @enum {string|null}
+             */
+            type: "personal" | "service-account" | "mcp" | null;
             /**
              * @description The PAT's description.
              * @example user:xyzrandomstring
@@ -13786,7 +14005,7 @@ export interface components {
                 required?: boolean;
             }[];
         };
-        /** @description This is an experimental property. It may change or be removed as we work on it. Please don't depend on it yet. A strategy variant allows you to attach any data to strategies instead of only returning `true`/`false`. Strategy variants take precedence over feature variants. */
+        /** @description Strategy variants allow you to attach any data to strategies instead of only returning `true`/`false`. Strategy variants take precedence over environment-level variants. */
         strategyVariantSchema: {
             /**
              * @description The variant name. Must be unique for this feature flag
@@ -13851,18 +14070,34 @@ export interface components {
              */
             productUpdatesEmailConsent?: boolean;
             /**
+             * @description How the user heard about Unleash.
+             * @example Search Engine (Google, Bing, etc.)
+             */
+            hearAboutUs?: string;
+            /**
              * @description The user's new password.
              * @example k!5As3HquUrQ
              */
             password?: string;
+        };
+        /** @description A [tag](https://docs.getunleash.io/concepts/feature-flags#tags) to add to or remove from a feature flag. */
+        tagRequestSchema: {
             /**
-             * @description A list of email addresses to invite.
-             * @example [
-             *       "marks@lumon.industries",
-             *       "hellyr@lumon.industries"
-             *     ]
+             * @description The value of the tag.
+             * @example a-tag-value
              */
-            inviteEmails?: string[];
+            value: string;
+            /**
+             * @description The [type](https://docs.getunleash.io/concepts/feature-flags#tags) of the tag
+             * @example simple
+             */
+            type: string;
+            /**
+             * @deprecated
+             * @description Deprecated: this value is ignored. A tag gets its color from its tag type.
+             * @example #FFFFFF
+             */
+            color?: string | null;
         };
         /** @description Representation of a [tag](https://docs.getunleash.io/concepts/feature-flags#tags) */
         tagSchema: {
@@ -14143,11 +14378,6 @@ export interface components {
              * @example 1knhci/unleash-sandbox
              */
             logRocketAppId?: string;
-            /**
-             * @description The HubSpot portal ID. Currently used to load the customer support chat widget when the `hubspotChatEnabled` flag is on and the instance is a PAYG trial; may be reused by future HubSpot integrations.
-             * @example 1234567
-             */
-            hubspotPortalId?: string;
             /**
              * @description The base URI path at which this Unleash instance is listening.
              * @example /enterprise
@@ -14541,9 +14771,9 @@ export interface components {
          */
         updateTagsSchema: {
             /** @description Tags to add to the feature. */
-            addedTags: components["schemas"]["tagSchema"][];
+            addedTags: components["schemas"]["tagRequestSchema"][];
             /** @description Tags to remove from the feature. */
-            removedTags: components["schemas"]["tagSchema"][];
+            removedTags: components["schemas"]["tagRequestSchema"][];
         };
         /** @description All fields that can be directly changed for the user */
         updateUserSchema: {
@@ -14559,26 +14789,6 @@ export interface components {
             name?: string;
             /** @description The role to assign to the user. Can be either the role's ID or its unique name. */
             rootRole?: number | ("Admin" | "Editor" | "Viewer" | "Owner" | "Member" | "Reader");
-        };
-        /** @description The schema that the variant payloads of a feature flag have to match. */
-        upsertPayloadSchemaSchema: {
-            /**
-             * @description A JSON Schema document, draft 2020-12. It replaces the schema the flag already has, if any.
-             * @example {
-             *       "type": "object",
-             *       "properties": {
-             *         "model": {
-             *           "type": "string"
-             *         }
-             *       },
-             *       "required": [
-             *         "model"
-             *       ]
-             *     }
-             */
-            schema: {
-                [key: string]: unknown;
-            };
         };
         /** @description Data used to create or update a segment */
         upsertSegmentSchema: {
@@ -14767,6 +14977,133 @@ export interface components {
                 }[];
             }[];
         };
+        /** @description A flag the current user recently worked on. */
+        userRecentFlagSchema: {
+            /**
+             * @description Unique feature name
+             * @example disable-comments
+             */
+            name: string;
+            /**
+             * @description Type of the flag e.g. experiment, kill-switch, release, operational, permission
+             * @example kill-switch
+             */
+            type: string;
+            /**
+             * @description Detailed description of the feature
+             * @example Controls disabling of the comments section in case of an incident
+             */
+            description: string | null;
+            /**
+             * @description The type of dependency. 'parent' means that the feature is a parent feature, 'child' means that the feature is a child feature.
+             * @example parent
+             * @enum {string|null}
+             */
+            dependencyType: "parent" | "child" | null;
+            /**
+             * @description Name of the project the feature belongs to
+             * @example dx-squad
+             */
+            project: string;
+            /**
+             * @description `true` if the feature is stale based on the age and feature type, otherwise `false`.
+             * @example false
+             */
+            stale: boolean;
+            /**
+             * @description `true` if the feature was favorited, otherwise `false`.
+             * @example true
+             */
+            favorite: boolean;
+            /**
+             * @description `true` if the impression data collection is enabled for the feature, otherwise `false`.
+             * @example false
+             */
+            impressionData: boolean;
+            /**
+             * Format: date-time
+             * @description The date the feature was created
+             * @example 2023-01-28T15:21:39.975Z
+             */
+            createdAt: string | null;
+            /**
+             * Format: date-time
+             * @description The date the feature was archived
+             * @example 2023-01-29T15:21:39.975Z
+             */
+            archivedAt: string | null;
+            /** @description The list of environments where the feature can be used */
+            environments: components["schemas"]["featureSearchEnvironmentSchema"][];
+            /**
+             * @description The list of segments the feature is enabled for.
+             * @example [
+             *       "pro-users",
+             *       "main-segment"
+             *     ]
+             */
+            segments: string[];
+            /** @description The list of feature tags */
+            tags?: components["schemas"]["tagSchema"][] | null;
+            /** @description Current lifecycle stage of the feature */
+            lifecycle?: {
+                /**
+                 * @description The name of the current lifecycle stage
+                 * @example initial
+                 * @enum {string}
+                 */
+                stage: "initial" | "pre-live" | "live" | "completed" | "archived";
+                /**
+                 * @description The name of the detailed status of a given stage. E.g. completed stage can be kept or discarded.
+                 * @example kept
+                 */
+                status?: string | null;
+                /**
+                 * Format: date-time
+                 * @description When the feature entered this stage
+                 * @example 2023-01-28T15:21:39.975Z
+                 */
+                enteredStageAt: string;
+            };
+            /** @description User who created the feature flag */
+            createdBy: {
+                /**
+                 * @description The user id
+                 * @example 123
+                 */
+                id: number;
+                /**
+                 * @description Name of the user
+                 * @example User
+                 */
+                name: string;
+                /**
+                 * @description URL used for the user profile image
+                 * @example https://example.com/242x200.png
+                 */
+                imageUrl: string;
+            };
+            /**
+             * Format: date-time
+             * @description When the current user created or last changed this flag.
+             * @example 2026-11-09T12:00:00.000Z
+             */
+            userLastUpdatedAt: string;
+        };
+        /** @description Flags the current user interacted with, most recent first. */
+        userRecentFlagsSchema: {
+            /** @description The page of flags the current user most recently worked on. */
+            flags: components["schemas"]["userRecentFlagSchema"][];
+            /**
+             * @description The maximum number of flags returned in this page.
+             * @example 100
+             */
+            limit: number;
+            /**
+             * @description The number of flags skipped before this page.
+             * @example 0
+             */
+            offset: number;
+        };
         /** @description An Unleash user */
         userSchema: {
             /**
@@ -14864,6 +15201,38 @@ export interface components {
              * @example 1
              */
             deletedSessions?: number;
+        };
+        /** @description One setting of the current user. */
+        userSettingSchema: {
+            /**
+             * @description Any JSON value. `null` marks the setting as removed.
+             * @example dark
+             */
+            value: unknown;
+            /**
+             * Format: date-time
+             * @description When the setting expires. Left out when it never expires.
+             * @example 2026-12-01T12:00:00.000Z
+             */
+            expiresAt?: string;
+        };
+        /** @description Settings of the current user, such as UI preferences. */
+        userSettingsSchema: {
+            /**
+             * @description Settings by key. Keys are free-form and chosen by the client.
+             * @example {
+             *       "unleash-theme": {
+             *         "value": "dark"
+             *       },
+             *       "feedback-module-survey-grace:v1": {
+             *         "value": true,
+             *         "expiresAt": "2026-12-01T12:00:00.000Z"
+             *       }
+             *     }
+             */
+            settings: {
+                [key: string]: components["schemas"]["userSettingSchema"];
+            };
         };
         /** @description An overview of user groups and users. */
         usersGroupsBaseSchema: {
@@ -18711,6 +19080,154 @@ export interface components {
              */
             edgeLicenseState: "Valid" | "Invalid" | "Expired";
         };
+        /** @description A batch of usage reports from Edge. Each report carries its own identity (edgeId and seq), so a batch can be retried safely. */
+        usageReportsSchema: {
+            /** @description The reports in this batch. */
+            reports: ({
+                /** @description A sealed report of the requests one Edge counted per token during a period. */
+                report: {
+                    /**
+                     * @description A ULID identifying the Edge that sealed the report.
+                     * @example 01ARZ3NDEKTSV4RRFFQ69G5FAV
+                     */
+                    edgeId: string;
+                    /**
+                     * @description The report sequence number for this edgeId: 0, 1, 2…, never skipped or reused for a given edgeId. Together with edgeId, it identifies the report.
+                     * @example 4182
+                     */
+                    seq: number;
+                    /**
+                     * @description The window the report covers, as [from, to) in epoch milliseconds. A report either repeats the previous report’s period (one window split into several reports) or starts at its end.
+                     * @example [
+                     *       1764064800000,
+                     *       1764064860000
+                     *     ]
+                     */
+                    period: number[];
+                    /**
+                     * @description Where the Edge runs, as the Edge reports it. Known values are hosted, self-hosted and enterprise-self-hosted.
+                     * @example self-hosted
+                     */
+                    origin: string;
+                    /**
+                     * @description Counts by token key. A key is "v1:" followed by a v1 token’s secret exactly as the SDK sent it (1 to 512 characters, no whitespace), or "v2:" followed by the 22 base64url characters of a v2 token selector. A token with a malformed key is dropped with all its counts and listed in the result’s warnings. An idle window sends {}.
+                     * @example {
+                     *       "v2:Q2hhbmdlTWVQbGVhc2VYWQ": {
+                     *         "features": {
+                     *           "0": 1200,
+                     *           "45000": 40
+                     *         },
+                     *         "metrics": {
+                     *           "0": 30
+                     *         },
+                     *         "frontend": 5000,
+                     *         "streaming": {
+                     *           "connections": 3,
+                     *           "events": 410
+                     *         }
+                     *       },
+                     *       "v1:aproject:development.5c806b5320c88cf27e81f3e9b97dab298a77d5879316e3c2d806206b": {
+                     *         "frontend": 5000
+                     *       }
+                     *     }
+                     */
+                    tokens: {
+                        [key: string]: {
+                            /** @description 2xx and 304 responses from /api/client/features and /api/client/delta, by interval bucket. Each key is the start of a bucket in milliseconds, written as a non-negative integer (for example "0" or "45000"), taken from the SDK's Unleash-Interval header. Buckets with no requests are left out. A bucket with a malformed key is dropped and listed in the result’s warnings. */
+                            features?: {
+                                [key: string]: number;
+                            };
+                            /** @description 2xx responses from /api/client/metrics, by interval bucket. Each key is the start of a bucket in milliseconds, written as a non-negative integer (for example "0" or "45000"), taken from the SDK's Unleash-Interval header. Buckets with no requests are left out. A bucket with a malformed key is dropped and listed in the result’s warnings. */
+                            metrics?: {
+                                [key: string]: number;
+                            };
+                            /** @description 2xx and 304 responses from /api/frontend/* and /api/proxy/*. */
+                            frontend?: number;
+                            /** @description Server-sent events streaming. */
+                            streaming?: {
+                                /** @description Streaming connections opened. */
+                                connections?: number;
+                                /** @description Streaming events sent. */
+                                events?: number;
+                            } & {
+                                [key: string]: unknown;
+                            };
+                        } & {
+                            [key: string]: unknown;
+                        };
+                    };
+                } & {
+                    [key: string]: unknown;
+                };
+                /**
+                 * @description The edgeIds of the Edges that relayed the report, in the order it passed through them. Empty when the Edge that sealed it sends it directly. Used only to detect loops.
+                 * @example []
+                 */
+                via: string[];
+            } & {
+                [key: string]: unknown;
+            })[];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description What happened to one usage report of a batch. */
+        usageReportResultSchema: {
+            /**
+             * @description The edgeId of the report.
+             * @example 01ARZ3NDEKTSV4RRFFQ69G5FAV
+             */
+            edgeId: string;
+            /**
+             * @description The seq of the report.
+             * @example 4182
+             */
+            seq: number;
+            /**
+             * @description accepted: stored by this request. duplicate: already stored. queued: stored by a relaying Edge. rejected: stored nowhere; see reason. More values may be added later: treat any value you do not know as not stored.
+             * @example accepted
+             * @enum {string}
+             */
+            status: "accepted" | "duplicate" | "queued" | "rejected";
+            /**
+             * @description Why the report was rejected. Only set when rejected.
+             * @example period is empty
+             */
+            reason?: string;
+            /** @description The malformed keys the server dropped from the report before processing the rest of it. Only set when it dropped something. */
+            warnings?: {
+                /**
+                 * @description Token keys that are not a "v1:" or "v2:" key, dropped with all their counts.
+                 * @example [
+                 *       "*:development.secret"
+                 *     ]
+                 */
+                droppedTokenKeys?: string[];
+                /** @description Interval buckets whose key is not a non-negative integer, dropped from a token that was kept. */
+                droppedIntervalBuckets?: {
+                    /**
+                     * @description The token key the bucket was under.
+                     * @example v1:aproject:development.5c806b5320c88cf27e81f3e9b97dab298a77d5879316e3c2d806206b
+                     */
+                    tokenKey: string;
+                    /**
+                     * @description The counter the bucket was under. More values may be added later.
+                     * @example features
+                     * @enum {string}
+                     */
+                    counter: "features" | "metrics";
+                    /**
+                     * @description The malformed bucket key.
+                     * @example fast
+                     */
+                    bucket: string;
+                }[];
+            };
+        };
+        /** @description One result per report in the batch, identified by edgeId and seq. A report without a result counts as not stored. */
+        usageReportResultsSchema: {
+            /** @description The result of each report. */
+            results: components["schemas"]["usageReportResultSchema"][];
+        };
         /** @description The GitHub repositories the GitHub integration can access. */
         githubRepositoriesSchema: {
             /**
@@ -19836,6 +20353,231 @@ export interface components {
             /** @description Experimental: Whether the instance has opted in to sharing remote MCP usage feedback with Unleash. If not set, it defaults to `true` (opted in). */
             feedbackOptIn?: boolean;
         };
+        /** @description The schema that the variant payloads of a feature flag have to match. */
+        upsertPayloadSchemaSchema: {
+            /**
+             * @description A JSON Schema document, draft 2020-12.
+             * @example {
+             *       "type": "object",
+             *       "properties": {
+             *         "model": {
+             *           "type": "string"
+             *         }
+             *       },
+             *       "required": [
+             *         "model"
+             *       ]
+             *     }
+             */
+            schema: {
+                [key: string]: unknown;
+            };
+        };
+        /** @description The json variant payloads you are about to save to a feature flag. */
+        validateVariantPayloadsSchema: {
+            /** @description The json variant payloads to validate, at most 100 per request. */
+            payloads: {
+                /**
+                 * @description The name of the variant the payload belongs to.
+                 * @example blue
+                 */
+                variantName: string;
+                /**
+                 * @description The json payload of the variant, as text.
+                 * @example {"model":"gpt-5"}
+                 */
+                value: string;
+            }[];
+        };
+        /** @description The result of validating json variant payloads you are about to save against the payload schema of a feature flag. */
+        variantPayloadsValidationSchema: {
+            /** @description Every payload that is not accepted, with the reason. Empty when all payloads are accepted. */
+            nonMatchingPayloads: {
+                /** @example blue */
+                variantName: string;
+                /**
+                 * @description The payload as it was sent.
+                 * @example {"color":1}
+                 */
+                value: string;
+                /**
+                 * @description Why the payload is not accepted: it is not valid JSON, or it does not match the schema.
+                 * @example data/color must be string
+                 */
+                error: string;
+            }[];
+        };
+        /** @description The result of validating a payload schema you are about to set on a feature flag: whether it is a supported JSON Schema, and whether the stored json variant payloads of the flag match it. */
+        payloadSchemaValidationSchema: {
+            /**
+             * @example valid
+             * @enum {string}
+             */
+            status: "valid";
+        } | {
+            /**
+             * @example invalidSchema
+             * @enum {string}
+             */
+            status: "invalidSchema";
+            /**
+             * @description Why the schema is not a supported JSON Schema.
+             * @example Invalid payload schema (JSON Schema draft 2020-12): data/type must be equal to one of the allowed values
+             */
+            error: string;
+        } | {
+            /**
+             * @example nonMatchingPayloads
+             * @enum {string}
+             */
+            status: "nonMatchingPayloads";
+            /** @description Every stored json variant payload that does not match the schema, with the reason and where the payload is stored. */
+            nonMatchingPayloads: {
+                /** @description Where the payload is stored: a strategy of the flag, a pending change request, or a milestone strategy of a release plan on the flag. */
+                source: {
+                    /** @enum {string} */
+                    kind: "strategy" | "changeRequest" | "releasePlan";
+                    /**
+                     * @description The strategy id, the change request id, or the milestone strategy id, depending on the kind.
+                     * @example 01JYJ7V6A6WJ2XM3Z7Q5S1K9RT
+                     */
+                    id: string;
+                };
+                /** @example blue */
+                variantName: string;
+                /**
+                 * @description The stored json payload.
+                 * @example {"color":1}
+                 */
+                value: string;
+                /**
+                 * @description Why the payload does not match the schema.
+                 * @example data/color must be string
+                 */
+                error: string;
+            }[];
+        };
+        /** @description A payload schema inferred from the json variant payloads stored for a feature flag. */
+        inferredPayloadSchemaSchema: {
+            /**
+             * @description A JSON Schema document, draft 2020-12, that every stored json variant payload matches.
+             * @example {
+             *       "type": "object",
+             *       "properties": {
+             *         "color": {
+             *           "type": "string",
+             *           "enum": [
+             *             "blue",
+             *             "red"
+             *           ]
+             *         },
+             *         "size": {
+             *           "type": "integer",
+             *           "default": 1
+             *         },
+             *         "note": {
+             *           "type": "string"
+             *         }
+             *       },
+             *       "required": [
+             *         "color",
+             *         "size"
+             *       ],
+             *       "examples": [
+             *         {
+             *           "color": "blue",
+             *           "size": 1
+             *         },
+             *         {
+             *           "color": "red",
+             *           "size": 1
+             *         },
+             *         {
+             *           "color": "blue",
+             *           "size": 1,
+             *           "note": "x"
+             *         }
+             *       ]
+             *     }
+             */
+            schema: {
+                /**
+                 * @description The JSON type of the payloads. Absent when the flag has no stored json variant payloads, or some are objects and others are arrays, so any of them matches.
+                 * @enum {string}
+                 */
+                type?: "object" | "array";
+                /** @description The schemas of the properties of object payloads, by property name. Absent when the flag has no stored json object payloads. */
+                properties?: {
+                    [key: string]: components["schemas"]["inferredPayloadSchemaPropertySchema"];
+                };
+                /**
+                 * @description The properties that every stored object payload has with a non-null value. Absent when the flag has no stored json object payloads.
+                 * @example [
+                 *       "color"
+                 *     ]
+                 */
+                required?: string[];
+                /** @description The schema of the items of array payloads. Absent when the stored items are of different types, or there are none, so any item matches. */
+                items?: components["schemas"]["inferredPayloadSchemaPropertySchema"];
+                /**
+                 * @description Every distinct stored json variant payload.
+                 * @example [
+                 *       {
+                 *         "color": "blue"
+                 *       },
+                 *       {
+                 *         "color": "red"
+                 *       }
+                 *     ]
+                 */
+                examples: ({
+                    [key: string]: unknown;
+                } | unknown[])[];
+            };
+        };
+        /** @description A JSON Schema, draft 2020-12, inferred for one value in the json variant payloads stored for a feature flag. Empty when the stored payloads hold values of different types there, so any value matches. */
+        inferredPayloadSchemaPropertySchema: {
+            /**
+             * @description The JSON type of the value. A pair of a type and `null` when some payloads have `null` there.
+             * @example [
+             *       "string",
+             *       "null"
+             *     ]
+             */
+            type?: ("boolean" | "integer" | "number" | "string" | "object" | "array") | ("boolean" | "integer" | "number" | "string" | "object" | "array" | "null")[];
+            /** @description The schemas of the properties of an object value, by property name. */
+            properties?: {
+                [key: string]: components["schemas"]["inferredPayloadSchemaPropertySchema"];
+            };
+            /**
+             * @description The properties of an object value that every stored payload has with a non-null value.
+             * @example [
+             *       "color"
+             *     ]
+             */
+            required?: string[];
+            /** @description The schema of the items of an array value. */
+            items?: components["schemas"]["inferredPayloadSchemaPropertySchema"];
+            /**
+             * @description The format of a string value. Present when every stored string value there has it.
+             * @example date-time
+             * @enum {string}
+             */
+            format?: "date-time" | "uuid" | "email" | "uri";
+            /**
+             * @description The values a string value is limited to. Present when the stored payloads repeat a few short values there. Includes `null` when the value is nullable.
+             * @example [
+             *       "eu",
+             *       "us"
+             *     ]
+             */
+            enum?: (string | null)[];
+            /**
+             * @description The value every stored payload has there. Present only on values the payload is required to have.
+             * @example blue
+             */
+            default?: string | number | boolean;
+        };
         /** @description An object describing a SCIM provisioning API token. */
         scimTokenSchema: {
             /**
@@ -20118,14 +20860,11 @@ export interface components {
             description?: string | null;
             /** @description A list of the milestones in this release template. */
             milestones?: components["schemas"]["createReleasePlanMilestoneSchema"][];
+        } & {
+            [key: string]: unknown;
         };
         /** @description Schema representing the update of a release template. */
         updateReleasePlanTemplateSchema: {
-            /**
-             * @description The release plan/template's ID. Release template IDs are ulids.
-             * @example 01JB9GGTGQYEQ9D40R17T3YVW2
-             */
-            id: string;
             /**
              * @description The name of the release template.
              * @example My release plan
@@ -20138,6 +20877,8 @@ export interface components {
             description?: string | null;
             /** @description A list of the milestones in this release template. */
             milestones?: components["schemas"]["createReleasePlanMilestoneSchema"][] | null;
+        } & {
+            [key: string]: unknown;
         };
         /** @description Schema representing the creation of a release plan milestone. */
         createReleasePlanMilestoneSchema: {
@@ -20179,6 +20920,8 @@ export interface components {
                  */
                 minimumExposures: number;
             };
+        } & {
+            [key: string]: unknown;
         };
         /** @description Schema representing the update of a release plan milestone. */
         updateReleasePlanMilestoneSchema: {
@@ -20186,19 +20929,21 @@ export interface components {
              * @description The name of the milestone.
              * @example My milestone
              */
-            name: string;
+            name?: string;
             /**
              * @description The order of the milestone in the release plan.
              * @example 1
              */
-            sortOrder: number;
+            sortOrder?: number;
             /**
              * @description The ID of the release plan/template that this milestone belongs to.
              * @example 01JB9GGTGQYEQ9D40R17T3YVW2
              */
             releasePlanDefinitionId: string;
             /** @description A list of strategies that are attached to this milestone. */
-            strategies?: components["schemas"]["updateReleasePlanMilestoneStrategySchema"][];
+            strategies?: components["schemas"]["replaceReleasePlanMilestoneStrategySchema"][];
+        } & {
+            [key: string]: unknown;
         };
         /** @description Schema representing the creation of a release plan milestone strategy. */
         createReleasePlanMilestoneStrategySchema: {
@@ -20258,6 +21003,8 @@ export interface components {
              *     ]
              */
             segments?: number[];
+        } & {
+            [key: string]: unknown;
         };
         /** @description Schema representing the update of a release plan milestone. */
         updateReleasePlanMilestoneStrategySchema: {
@@ -20285,7 +21032,13 @@ export interface components {
              * @description The name of the strategy type
              * @example flexibleRollout
              */
-            strategyName: string;
+            name?: string;
+            /**
+             * @deprecated
+             * @description Deprecated alias for name. Use name instead.
+             * @example flexibleRollout
+             */
+            strategyName?: string;
             /**
              * @description An object containing the parameters for the strategy
              * @example {
@@ -20321,6 +21074,69 @@ export interface components {
              *     ]
              */
             segments?: number[];
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description A replacement strategy supplied when updating a milestone. The parent milestone supplies the milestoneId. */
+        replaceReleasePlanMilestoneStrategySchema: {
+            /**
+             * @description The name of the strategy type
+             * @example flexibleRollout
+             */
+            name?: string;
+            /**
+             * @description A descriptive title for the strategy
+             * @example Gradual Rollout 25-Prod
+             */
+            title?: string | null;
+            /**
+             * @description The order of the strategy in the list
+             * @example 9999
+             */
+            sortOrder: number;
+            /**
+             * @description A list of the constraints attached to the strategy. See https://docs.getunleash.io/concepts/activation-strategies#constraints
+             * @example [
+             *       {
+             *         "values": [
+             *           "1",
+             *           "2"
+             *         ],
+             *         "inverted": false,
+             *         "operator": "IN",
+             *         "contextName": "appName",
+             *         "caseInsensitive": false
+             *       }
+             *     ]
+             */
+            constraints?: components["schemas"]["constraintSchema"][];
+            /** @description Strategy level variants */
+            variants?: components["schemas"]["createStrategyVariantSchema"][];
+            /**
+             * @description An object containing the parameters for the strategy
+             * @example {
+             *       "groupId": "some_new",
+             *       "rollout": "25",
+             *       "stickiness": "sessionId"
+             *     }
+             */
+            parameters?: components["schemas"]["parametersSchema"];
+            /**
+             * @description Ids of segments to use for this strategy
+             * @example [
+             *       1,
+             *       2
+             *     ]
+             */
+            segments?: number[];
+            /**
+             * @deprecated
+             * @description The name of the strategy type
+             * @example flexibleRollout
+             */
+            strategyName?: string;
+        } & {
+            [key: string]: unknown;
         };
         /** @description Update a milestone strategy configuration for a feature flag */
         updateMilestoneStrategySchema: {
@@ -20902,6 +21718,18 @@ export interface components {
                  */
                 dueDate?: string;
                 /**
+                 * Format: date-time
+                 * @description Start of the billing period the invoice covers
+                 * @example 2025-11-01T00:00:00.000Z
+                 */
+                periodStart?: string;
+                /**
+                 * Format: date-time
+                 * @description End of the billing period the invoice covers
+                 * @example 2025-12-01T00:00:00.000Z
+                 */
+                periodEnd?: string;
+                /**
                  * @description The current status of the invoice
                  * @example upcoming
                  */
@@ -21344,6 +22172,26 @@ export interface components {
              */
             createdAt: string;
         };
+        /** @description The requested page of the responses matching the filters. */
+        surveyResponsesPageSchema: {
+            /**
+             * @description The number of responses matching the filters, across all pages.
+             * @example 120
+             */
+            total: number;
+            /**
+             * @description The applied number of matching responses skipped.
+             * @example 0
+             */
+            offset: number;
+            /**
+             * @description The applied maximum number of responses returned.
+             * @example 50
+             */
+            limit: number;
+            /** @description The responses in this page, newest first. */
+            responses: components["schemas"]["surveyResponseSchema"][];
+        };
         /** @description A survey with its current questions and its responses matching the filters, newest first. */
         surveyResponsesSchema: {
             /**
@@ -21364,20 +22212,19 @@ export interface components {
             /** @description The current definition of the survey, read from the variant payload of the flag. Null when no strategy variant holds a valid survey definition. */
             survey: {
                 /**
-                 * @description The title of the survey.
+                 * @description The title of the survey. Null when the survey definition does not set one.
                  * @example How was creating your flag?
                  */
-                title: string;
+                title: string | null;
                 /**
-                 * @description The description of the survey. Empty when not set.
+                 * @description The description of the survey. Null when the survey definition does not set one.
                  * @example Three quick questions.
                  */
-                description: string;
+                description: string | null;
                 /** @description The current questions of the survey. */
                 questions: components["schemas"]["surveyQuestionSchema"][];
             } | null;
-            /** @description The responses matching the filters, newest first. */
-            responses: components["schemas"]["surveyResponseSchema"][];
+            page: components["schemas"]["surveyResponsesPageSchema"];
         };
     };
     responses: never;
@@ -31453,7 +32300,12 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description createReleasePlanTemplateSchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["createReleasePlanTemplateSchema"];
+            };
+        };
         responses: {
             /** @description #/components/schemas/releasePlanTemplateSchema */
             200: {
@@ -31572,7 +32424,12 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description updateReleasePlanTemplateSchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["updateReleasePlanTemplateSchema"];
+            };
+        };
         responses: {
             /** @description #/components/schemas/releasePlanTemplateSchema */
             200: {
@@ -31809,7 +32666,12 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description createReleasePlanMilestoneSchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["createReleasePlanMilestoneSchema"];
+            };
+        };
         responses: {
             /** @description #/components/schemas/releasePlanMilestoneSchema */
             200: {
@@ -31907,7 +32769,12 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description updateReleasePlanMilestoneSchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["updateReleasePlanMilestoneSchema"];
+            };
+        };
         responses: {
             /** @description #/components/schemas/releasePlanMilestoneSchema */
             200: {
@@ -32101,7 +32968,12 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description createReleasePlanMilestoneStrategySchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["createReleasePlanMilestoneStrategySchema"];
+            };
+        };
         responses: {
             /** @description #/components/schemas/releasePlanMilestoneSchema */
             200: {
@@ -32200,7 +33072,12 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description updateReleasePlanMilestoneStrategySchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["updateReleasePlanMilestoneStrategySchema"];
+            };
+        };
         responses: {
             /** @description #/components/schemas/releasePlanMilestoneStrategySchema */
             200: {
@@ -32444,7 +33321,12 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description createReleasePlanTemplateSchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["createReleasePlanTemplateSchema"];
+            };
+        };
         responses: {
             /** @description #/components/schemas/releasePlanTemplateSchema */
             200: {
@@ -32565,7 +33447,12 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description updateReleasePlanTemplateSchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["updateReleasePlanTemplateSchema"];
+            };
+        };
         responses: {
             /** @description #/components/schemas/releasePlanTemplateSchema */
             200: {
@@ -36636,10 +37523,10 @@ export interface operations {
             };
             cookie?: never;
         };
-        /** @description tagSchema */
+        /** @description tagRequestSchema */
         requestBody: {
             content: {
-                "application/json": components["schemas"]["tagSchema"];
+                "application/json": components["schemas"]["tagRequestSchema"];
             };
         };
         responses: {
@@ -38234,6 +39121,108 @@ export interface operations {
             };
         };
     };
+    evaluateFeature: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                featureName: string;
+            };
+            cookie?: never;
+        };
+        /** @description playgroundFeatureRequestSchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["playgroundFeatureRequestSchema"];
+            };
+        };
+        responses: {
+            /** @description playgroundFeatureResponseSchema */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["playgroundFeatureResponseSchema"];
+                };
+            };
+            /** @description The request data does not match what we expect. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example ValidationError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example The request payload you provided doesn't conform to the schema. The .parameters property should be object. You sent [].
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description Authorization information is missing or invalid. Provide a valid API token as the `authorization` header, e.g. `authorization:*.*.my-admin-token`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example AuthenticationRequired
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example You must log in to use Unleash. Your request had no authorization header, so we could not authorize you. Try logging in at /auth/simple/login.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description The requested resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example NotFoundError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example Could not find the addon with ID "12345".
+                         */
+                        message?: string;
+                    };
+                };
+            };
+        };
+    };
     getUnknownFlags: {
         parameters: {
             query?: never;
@@ -38418,6 +39407,31 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description The request data does not match what we expect. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example ValidationError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example The request payload you provided doesn't conform to the schema. The .parameters property should be object. You sent [].
+                         */
+                        message?: string;
+                    };
+                };
             };
             /** @description Authorization information is missing or invalid. Provide a valid API token as the `authorization` header, e.g. `authorization:*.*.my-admin-token`. */
             401: {
@@ -40043,6 +41057,159 @@ export interface operations {
             };
         };
     };
+    renameTag: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                type: string;
+                value: string;
+            };
+            cookie?: never;
+        };
+        /** @description renameTagSchema */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["renameTagSchema"];
+            };
+        };
+        responses: {
+            /** @description tagWithVersionSchema */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["tagWithVersionSchema"];
+                };
+            };
+            /** @description The request data does not match what we expect. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example ValidationError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example The request payload you provided doesn't conform to the schema. The .parameters property should be object. You sent [].
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description Authorization information is missing or invalid. Provide a valid API token as the `authorization` header, e.g. `authorization:*.*.my-admin-token`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example AuthenticationRequired
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example You must log in to use Unleash. Your request had no authorization header, so we could not authorize you. Try logging in at /auth/simple/login.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description The provided user credentials are valid, but the user does not have the necessary permissions to perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example NoAccessError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example You need the "UPDATE_ADDON" permission to perform this action in the "development" environment.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description The requested resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example NotFoundError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example Could not find the addon with ID "12345".
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description The operation does not support request payloads of the provided type. Please ensure that you're using one of the listed payload types and that you have specified the right content type in the "content-type" header. */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example ContentTypeerror
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example We do not accept the content-type you provided (application/xml). Try using one of the content-types we do accept instead (application/json) and make sure the body is in the corresponding format.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+        };
+    };
     getTagTypes: {
         parameters: {
             query?: never;
@@ -40585,6 +41752,31 @@ export interface operations {
                     };
                 };
             };
+            /** @description The requested resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example NotFoundError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example Could not find the addon with ID "12345".
+                         */
+                        message?: string;
+                    };
+                };
+            };
             /** @description The operation does not support request payloads of the provided type. Please ensure that you're using one of the listed payload types and that you have specified the right content type in the "content-type" header. */
             415: {
                 headers: {
@@ -40675,6 +41867,108 @@ export interface operations {
                         /**
                          * @description A description of what went wrong.
                          * @example You need the "UPDATE_ADDON" permission to perform this action in the "development" environment.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+        };
+    };
+    getTagValuesWithUsage: {
+        parameters: {
+            query?: {
+                /** @description The number of results to return in a page. By default it is set to 50. */
+                limit?: string;
+                /** @description The number of results to skip when returning a page. By default it is set to 0. */
+                offset?: string;
+            };
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description tagValuesUsageSchema */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["tagValuesUsageSchema"];
+                };
+            };
+            /** @description Authorization information is missing or invalid. Provide a valid API token as the `authorization` header, e.g. `authorization:*.*.my-admin-token`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example AuthenticationRequired
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example You must log in to use Unleash. Your request had no authorization header, so we could not authorize you. Try logging in at /auth/simple/login.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description The provided user credentials are valid, but the user does not have the necessary permissions to perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example NoAccessError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example You need the "UPDATE_ADDON" permission to perform this action in the "development" environment.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description The requested resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example NotFoundError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example Could not find the addon with ID "12345".
                          */
                         message?: string;
                     };
@@ -41303,7 +42597,10 @@ export interface operations {
     };
     getAllApiTokens: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Filter by the name of the application the tokens are linked to, using supported operators: IS. Everything after `IS:` is one exact, case-sensitive application name, including any commas or spaces. Percent-encode the value (for example with `encodeURIComponent`), since a `+` is read as a space. Only user-created tokens linked to that application are returned, so legacy (v1) and unlinked tokens never match. An unknown application returns an empty list. */
+                appName?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -41317,6 +42614,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["apiTokensSchema"];
+                };
+            };
+            /** @description The request data does not match what we expect. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example ValidationError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example The request payload you provided doesn't conform to the schema. The .parameters property should be object. You sent [].
+                         */
+                        message?: string;
+                    };
                 };
             };
             /** @description Authorization information is missing or invalid. Provide a valid API token as the `authorization` header, e.g. `authorization:*.*.my-admin-token`. */
@@ -41748,6 +43070,99 @@ export interface operations {
                 "application/json": components["schemas"]["idsSchema"];
             };
         };
+        responses: {
+            /** @description This response has no body. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request data does not match what we expect. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example ValidationError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example The request payload you provided doesn't conform to the schema. The .parameters property should be object. You sent [].
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description Authorization information is missing or invalid. Provide a valid API token as the `authorization` header, e.g. `authorization:*.*.my-admin-token`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example AuthenticationRequired
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example You must log in to use Unleash. Your request had no authorization header, so we could not authorize you. Try logging in at /auth/simple/login.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+            /** @description The provided user credentials are valid, but the user does not have the necessary permissions to perform this operation */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example NoAccessError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example You need the "UPDATE_ADDON" permission to perform this action in the "development" environment.
+                         */
+                        message?: string;
+                    };
+                };
+            };
+        };
+    };
+    bulkDeleteInactiveUsers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description This response has no body. */
             200: {
@@ -52290,6 +53705,8 @@ export interface operations {
                 type?: string;
                 /** @description Filter by the ID of the event creator, using supported operators: IS, IS_ANY_OF. */
                 createdBy?: string;
+                /** @description Filter by how the change was authenticated, using supported operators: IS, IS_ANY_OF. */
+                authMethod?: string;
                 /** @description The starting date of the creation date range in IS:yyyy-MM-dd format */
                 from?: string;
                 /** @description The ending date of the creation date range in IS:yyyy-MM-dd format */
@@ -52314,6 +53731,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["eventSearchResponseSchema"];
+                };
+            };
+            /** @description The request data does not match what we expect. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * @description The ID of the error instance
+                         * @example 9c40958a-daac-400e-98fb-3bb438567008
+                         */
+                        id?: string;
+                        /**
+                         * @description The name of the error kind
+                         * @example ValidationError
+                         */
+                        name?: string;
+                        /**
+                         * @description A description of what went wrong.
+                         * @example The request payload you provided doesn't conform to the schema. The .parameters property should be object. You sent [].
+                         */
+                        message?: string;
+                    };
                 };
             };
         };
@@ -53252,108 +54694,6 @@ export interface operations {
                         /**
                          * @description A description of what went wrong.
                          * @example We do not accept the content-type you provided (application/xml). Try using one of the content-types we do accept instead (application/json) and make sure the body is in the corresponding format.
-                         */
-                        message?: string;
-                    };
-                };
-            };
-        };
-    };
-    evaluateFeature: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                featureName: string;
-            };
-            cookie?: never;
-        };
-        /** @description playgroundFeatureRequestSchema */
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["playgroundFeatureRequestSchema"];
-            };
-        };
-        responses: {
-            /** @description playgroundFeatureResponseSchema */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["playgroundFeatureResponseSchema"];
-                };
-            };
-            /** @description The request data does not match what we expect. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /**
-                         * @description The ID of the error instance
-                         * @example 9c40958a-daac-400e-98fb-3bb438567008
-                         */
-                        id?: string;
-                        /**
-                         * @description The name of the error kind
-                         * @example ValidationError
-                         */
-                        name?: string;
-                        /**
-                         * @description A description of what went wrong.
-                         * @example The request payload you provided doesn't conform to the schema. The .parameters property should be object. You sent [].
-                         */
-                        message?: string;
-                    };
-                };
-            };
-            /** @description Authorization information is missing or invalid. Provide a valid API token as the `authorization` header, e.g. `authorization:*.*.my-admin-token`. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /**
-                         * @description The ID of the error instance
-                         * @example 9c40958a-daac-400e-98fb-3bb438567008
-                         */
-                        id?: string;
-                        /**
-                         * @description The name of the error kind
-                         * @example AuthenticationRequired
-                         */
-                        name?: string;
-                        /**
-                         * @description A description of what went wrong.
-                         * @example You must log in to use Unleash. Your request had no authorization header, so we could not authorize you. Try logging in at /auth/simple/login.
-                         */
-                        message?: string;
-                    };
-                };
-            };
-            /** @description The requested resource was not found. */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /**
-                         * @description The ID of the error instance
-                         * @example 9c40958a-daac-400e-98fb-3bb438567008
-                         */
-                        id?: string;
-                        /**
-                         * @description The name of the error kind
-                         * @example NotFoundError
-                         */
-                        name?: string;
-                        /**
-                         * @description A description of what went wrong.
-                         * @example Could not find the addon with ID "12345".
                          */
                         message?: string;
                     };
