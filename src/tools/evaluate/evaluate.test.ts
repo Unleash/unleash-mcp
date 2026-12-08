@@ -324,11 +324,56 @@ test('returns only the type and value of the payload served', async () => {
   });
 });
 
+test("without the single-flag playground, answers every query from one playground of the caller's projects", async () => {
+  const { unleash, stub } = createStubbedClient();
+  stub
+    .intercept({ path: `/api/admin/playground/features/${flag}`, method: 'POST' })
+    .reply(404, unleashError('NotFoundError', 'The requested resource could not be found'));
+  stub
+    .intercept({ path: '/api/admin/playground/features/missing', method: 'POST' })
+    .reply(404, unleashError('NotFoundError', 'The requested resource could not be found'));
+  stub
+    .intercept({ path: '/api/admin/projects?view=core', method: 'GET' })
+    .reply(200, { version: 1, projects: [{ id: project, name: project }] });
+  const feature = (name: string, isEnabled: boolean) => ({
+    name,
+    isEnabled,
+    isEnabledInCurrentEnvironment: true,
+    strategies: { data: [] },
+  });
+  const body = JSON.stringify({ environment, context: { appName: 'unleash-mcp' }, projects: [project] });
+  stub
+    .intercept({ path: '/api/admin/playground', method: 'POST', body })
+    .reply(200, { features: [feature('mcp-other-flag', false), feature(flag, true)] });
+  const evaluate = createEvaluate(unleash);
+
+  const output = await evaluate({
+    queries: [
+      { flag, environment, context: { appName: 'unleash-mcp' } },
+      { flag: 'missing', environment, context: { appName: 'unleash-mcp' } },
+    ],
+  });
+
+  assert.deepEqual(output, {
+    results: [
+      { kind: 'evaluated', flag, environment, result: 'enabled' },
+      {
+        kind: 'failed',
+        status: 404,
+        name: 'NotFoundError',
+        reasons: ['Could not find feature flag missing'],
+        flag: 'missing',
+        environment,
+      },
+    ],
+  });
+});
+
 test('answers each query in the order asked, a failure naming its flag and environment', async () => {
   const { unleash, stub } = createStubbedClient();
   stub
-    .intercept({ path: '/api/admin/playground/features/missing', method: 'POST' })
-    .reply(404, unleashError('NotFoundError', 'Could not find feature flag missing'));
+    .intercept({ path: '/api/admin/playground/features/mcp-forbidden', method: 'POST' })
+    .reply(403, unleashError('PermissionError', 'You need permission to evaluate'));
   stub
     .intercept({ path: `/api/admin/playground/features/${flag}`, method: 'POST' })
     .reply(200, { feature: { isEnabled: true, isEnabledInCurrentEnvironment: true, strategies: { data: [] } } });
@@ -336,7 +381,7 @@ test('answers each query in the order asked, a failure naming its flag and envir
 
   const output = await evaluate({
     queries: [
-      { flag: 'missing', environment, context: { appName: 'unleash-mcp' } },
+      { flag: 'mcp-forbidden', environment, context: { appName: 'unleash-mcp' } },
       { flag, environment, context: { appName: 'unleash-mcp' } },
     ],
   });
@@ -345,10 +390,10 @@ test('answers each query in the order asked, a failure naming its flag and envir
     results: [
       {
         kind: 'failed',
-        status: 404,
-        name: 'NotFoundError',
-        reasons: ['Could not find feature flag missing'],
-        flag: 'missing',
+        status: 403,
+        name: 'PermissionError',
+        reasons: ['You need permission to evaluate'],
+        flag: 'mcp-forbidden',
         environment,
       },
       { kind: 'evaluated', flag, environment, result: 'enabled' },

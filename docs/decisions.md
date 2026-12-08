@@ -560,7 +560,13 @@ The published package ships JavaScript built by `tsc`: Node won't strip types in
 - Reading and working inside change requests stays: inspect lists pending ones, and release, experiment, kill switch and segment changes still open one where required.
 - Test and eval setup set change requests over the Admin API, as no tool does it any more. Projects are still created through the tool, and every snapshot was re-recorded. Rejected: creating them over the API with the old body to keep the snapshots, which breaks "setup goes through the tools".
 
-## 2026-11-07 — Requests name the MCP
+## 2026-12-01 — Evaluate falls back to the playground of the caller's projects
+
+- When the single-flag playground route answers 404, `evaluate` asks `POST /api/admin/playground` for the projects `GET /api/admin/projects` lists and picks the flag out of it, so the fallback answers for the same projects as the single-flag route. The route is new in Unleash 8.3.0 behind `playgroundFeatureEvaluation`, off by default on self-hosted. Supersedes "`evaluate` only ever hits the single-flag playground endpoint" (2026-10-26).
+- The fallback is the heavy call 2026-10-26 avoided, made once per environment and context in a call. Any 404 falls back, so where the route works an unknown flag costs it too. Rejected: telling an unknown flag apart by Unleash's error text; looking the project up first, which takes a fuzzy search; the old route only, heavy everywhere and deprecated; an error naming the minimum version, which leaves self-hosted without `evaluate`.
+- The fallback tests are stubbed: the sandbox serves the single-flag route, so a recording never reaches the fallback.
+
+## 2026-12-08 — Requests name the MCP
 
 - Requests to Unleash name the MCP the way Unleash SDKs name themselves: `unleash-appname: unleash-mcp` and `user-agent: unleash-mcp/<version>`. Unleash labels its request metrics with the app name, so it can tell MCP traffic from the UI and other clients. v1 sent both since #10, the app name as `x-unleash-appname`, which Unleash also reads; the rewrite left them out.
 - The servers add the headers where they build their client. Rejected: adding them in `createUnleashClient`, which test clients use too: recorded snapshots hash every request header but the authorization, so no recorded request would match anymore.
