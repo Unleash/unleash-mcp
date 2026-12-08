@@ -48,8 +48,7 @@ export const inspectFlag = async (
   } = found.data;
   const tags = tagged.data.tags;
   const collaboratorNames = collaborators?.users.map((user) => user.name) ?? [];
-  // Unleash returns `expectedLifetimeEndsAt` but leaves it out of its OpenAPI spec, hence the type check.
-  const lifetimeEndsAt = typeof expectedLifetimeEndsAt === 'string' ? expectedLifetimeEndsAt : undefined;
+  const lifetimeEndsAt = expectedLifetimeEndsAt ?? undefined;
   return {
     kind: 'flag',
     name,

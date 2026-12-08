@@ -1,4 +1,3 @@
-import type { components } from '../../unleash/api.d.ts';
 import type { UnleashClient } from '../../unleash/client.ts';
 import { toFailed } from '../shared/failed.ts';
 import { toStrategy } from '../shared/strategy.ts';
@@ -15,13 +14,7 @@ export const createReleaseTemplate = async (
   unleash: UnleashClient,
   { project, name, description, milestones }: CreateReleaseTemplate,
 ): Promise<Outcome> => {
-  const template: components['schemas']['createReleasePlanTemplateSchema'] = {
-    name,
-    description,
-    milestones: milestones.map(toMilestone),
-  };
-  // The OpenAPI spec leaves out the body of both create endpoints, so `template` carries the type check instead.
-  const body = template as never;
+  const body = { name, description, milestones: milestones.map(toMilestone) };
   const created = project
     ? await unleash.POST('/api/admin/projects/{projectId}/release-templates', {
         params: { path: { projectId: project } },

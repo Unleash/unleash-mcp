@@ -28,6 +28,8 @@ const eventTypes: Record<UnleashEventType, true> = {
   'feature-link-added': true,
   'feature-link-removed': true,
   'feature-link-updated': true,
+  'feature-payload-schema-updated': true,
+  'feature-payload-schema-deleted': true,
   'strategy-order-changed': true,
   'feature-untagged': true,
   'feature-stale-on': true,

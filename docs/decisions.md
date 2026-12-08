@@ -203,6 +203,7 @@ Why v2 is the way it is, in the words of the person who made each decision. To a
 
 - The single-flag playground route is beta from Unleash 8.3.0, but `main` still reports 8.2.0, so the sandbox spec leaves it out. I copied just that route in from a local Unleash in dev mode, which serves alpha routes. Rejected: the whole local spec, which reorders and drops routes, and faking the beta version as 8.2.
 - Don't regenerate the spec until the sandbox is on 8.3.0, or the route drops out.
+- Superseded on 2026-12-08: the sandbox is on 8.3, so the regenerated spec carries the route and nothing is copied in by hand.
 
 ## 2026-10-23 — Evaluate defaults appName to unleash-mcp
 
