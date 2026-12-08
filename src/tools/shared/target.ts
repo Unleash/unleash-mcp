@@ -1,11 +1,9 @@
 import { z } from 'zod';
 
-const operators = [
-  'IN',
-  'NOT_IN',
-  'STR_ENDS_WITH',
-  'STR_STARTS_WITH',
-  'STR_CONTAINS',
+const multiValueOperators = ['IN', 'NOT_IN', 'STR_ENDS_WITH', 'STR_STARTS_WITH', 'STR_CONTAINS', 'IN_CIDR'] as const;
+
+// Unleash compares these against the one value in `value`, not `values`.
+const singleValueOperators = [
   'NUM_EQ',
   'NUM_GT',
   'NUM_GTE',
@@ -19,20 +17,29 @@ const operators = [
   'SEMVER_GTE',
   'SEMVER_LTE',
   'REGEX',
-  'IN_CIDR',
 ] as const;
 
-export const constraint = z.strictObject({
+export const isSingleValueOperator = (operator: string) =>
+  (singleValueOperators as readonly string[]).includes(operator);
+
+const constraintFields = z.strictObject({
   field: z.string().describe('Context field name, as a context fields search returns it, e.g. userId, email, appName'),
-  operator: z.enum(operators).describe('How the field is compared with the values'),
+  operator: z
+    .enum([...multiValueOperators, ...singleValueOperators])
+    .describe('How the field is compared with the values'),
   values: z
     .array(z.string())
     .min(1)
     .describe(
-      'Matches when the field matches any of them. On a field with legal values, only those, as a context field inspect lists them',
+      'Matches when the field matches any of them; exactly one for NUM_*, DATE_*, SEMVER_* and REGEX. On a field with legal values, only those, as a context field inspect lists them',
     ),
   inverted: z.boolean().optional().describe('Matches when the comparison does not'),
   caseInsensitive: z.boolean().optional().describe('Ignores case in string comparisons'),
+});
+
+export const constraint = constraintFields.refine((c) => !isSingleValueOperator(c.operator) || c.values.length === 1, {
+  message: 'NUM_*, DATE_*, SEMVER_* and REGEX compare against exactly one value',
+  path: ['values'],
 });
 
 const value = z.strictObject({
