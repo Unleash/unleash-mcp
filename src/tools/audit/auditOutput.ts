@@ -20,7 +20,7 @@ const change = z.object({
     .string()
     .optional()
     .describe(
-      'Which token the change was made with: mcp (signed in through the remote MCP server), personal or service-account (access tokens, which a local MCP server also uses). Left out when Unleash did not record it, so a missing value does not rule out MCP',
+      'The kind of token the change was made with: mcp, personal or service-account. Left out when Unleash did not record it, so a missing value does not rule out MCP',
     ),
   ip: z.string().optional().describe('IP address the change came from; Enterprise only'),
   project: z.string().optional(),
