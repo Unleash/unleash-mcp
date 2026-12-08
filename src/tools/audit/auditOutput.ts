@@ -16,6 +16,12 @@ const change = z.object({
   changedAt: z.string().describe('ISO timestamp'),
   type: z.string().describe('What happened: the Unleash event type, such as feature-environment-enabled'),
   changedBy: z.string().describe('Who made the change: a user, or the name of the API token'),
+  changedVia: z
+    .string()
+    .optional()
+    .describe(
+      'Which token the change was made with: mcp (signed in through the remote MCP server), personal or service-account (access tokens, which a local MCP server also uses). Left out when Unleash did not record it, so a missing value does not rule out MCP',
+    ),
   ip: z.string().optional().describe('IP address the change came from; Enterprise only'),
   project: z.string().optional(),
   flag: z.string().optional(),

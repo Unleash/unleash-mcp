@@ -571,3 +571,7 @@ The published package ships JavaScript built by `tsc`: Node won't strip types in
 
 - Requests to Unleash name the MCP the way Unleash SDKs name themselves: `unleash-appname: unleash-mcp` and `user-agent: unleash-mcp/<version>`. Unleash labels its request metrics with the app name, so it can tell MCP traffic from the UI and other clients. v1 sent both since #10, the app name as `x-unleash-appname`, which Unleash also reads; the rewrite left them out.
 - The servers add the headers where they build their client. Rejected: adding them in `createUnleashClient`, which test clients use too: recorded snapshots hash every request header but the authorization, so no recorded request would match anymore.
+
+## 2026-12-08 — Audit shows how a change was made
+
+- Each change carries `changedVia`, the event log's "Changed via" label, next to `changedAt` and `changedBy`. Unleash's values stay untranslated. Rejected: `authMethod`, Unleash's API name, because the other fields on a change use the UI's labels.
