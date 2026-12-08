@@ -41,12 +41,12 @@ test('lists the changes to a flag since yesterday, most recent first, with who m
   assert.partialDeepStrictEqual(output.changes.slice(0, 2), [
     {
       type: 'feature-environment-enabled',
-      changedBy: 'user-72d1b3@example.com',
+      changedBy: 'user-d6b226@example.com',
       project,
       flag,
       environment: 'development',
     },
-    { type: 'feature-strategy-add', changedBy: 'user-72d1b3@example.com', project, flag, environment: 'development' },
+    { type: 'feature-strategy-add', changedBy: 'user-d6b226@example.com', project, flag, environment: 'development' },
   ]);
   // Turning the environment on and adding its default target were one request, so one group.
   assert(output.changes[0]?.groupId);
@@ -80,6 +80,59 @@ test('keeps the changes of the event types asked, whatever their case', async ()
   assert(output.kind === 'changes');
   assert(output.changes.length > 0);
   assert(output.changes.every((change) => change.type === 'feature-strategy-add'));
+});
+
+// None of the flag's changes were made through MCP, so none are left.
+test('leaves out the changes not made with the kinds of token asked', async () => {
+  const output = await createAudit(unleash, () => recordedAt)(input.parse({ flag: [flag], changedVia: ['mcp'] }));
+
+  assert.deepEqual(output, {
+    kind: 'changes',
+    from: dayBefore(recordedAt),
+    to: dayOf(recordedAt),
+    total: 0,
+    changes: [],
+  });
+});
+
+// A recording cannot reach this: the test tokens record no kind.
+test('keeps the changes made with the kinds of token asked', async () => {
+  const { unleash, stub } = createStubbedClient();
+  stub.intercept({ path: (path) => path.startsWith('/api/admin/search/events'), method: 'GET' }).reply(200, {
+    events: [
+      { id: 1, createdAt: '2026-10-27T09:00:00.000Z', type: 'feature-created', createdBy: 'admin', authMethod: 'mcp' },
+    ],
+    total: 1,
+  });
+
+  const output = await createAudit(unleash, notToday)(input.parse({ changedVia: ['mcp'], to: '2026-10-27' }));
+
+  assert.deepEqual(output, {
+    kind: 'changes',
+    from: '2026-10-26',
+    to: '2026-10-27',
+    total: 1,
+    changes: [
+      { id: 1, changedAt: '2026-10-27T09:00:00.000Z', type: 'feature-created', changedBy: 'admin', changedVia: 'mcp' },
+    ],
+  });
+});
+
+test('fails when this Unleash cannot filter by the kind of token', async () => {
+  const { unleash, stub } = createStubbedClient();
+  stub.intercept({ path: (path) => path.startsWith('/api/admin/search/events'), method: 'GET' }).reply(200, {
+    events: [{ id: 1, createdAt: '2026-10-27T09:00:00.000Z', type: 'feature-created', createdBy: 'admin' }],
+    total: 1,
+  });
+
+  const output = await createAudit(unleash, notToday)(input.parse({ changedVia: ['mcp'], to: '2026-10-27' }));
+
+  assert.deepEqual(output, {
+    kind: 'failed',
+    status: 200,
+    name: 'UnsupportedFilterError',
+    reasons: ['This Unleash does not filter changes by how they were made; upgrade Unleash to use changedVia'],
+  });
 });
 
 test('shows the values a change edited when the diff is included', async () => {

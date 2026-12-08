@@ -58,7 +58,7 @@ const outcomes: Record<ToolName, string> = {
   manage_flag:
     'Create a flag or change its type, description, tags and links, set its parent flag, mark it completed or stale, or archive or revive it.',
   audit:
-    'Read what changed in Unleash, who changed it and when, most recent first, over at most 31 days; narrow it to projects, flags, environments or event types.',
+    'Read what changed in Unleash, who changed it and when, most recent first, over at most 31 days; narrow it to projects, flags, environments, event types or how the changes were made.',
   docs: 'Answer questions about feature flag practices and Unleash itself, such as when to wrap a feature in a flag or how to clean flags up, from the current Unleash documentation rather than from memory.',
   send_feedback:
     'Report anonymously to Unleash where this MCP fell short: a tool error, a request no tool supports, a wrong result, or a question the docs leave unanswered.',

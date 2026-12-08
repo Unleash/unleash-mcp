@@ -575,3 +575,4 @@ The published package ships JavaScript built by `tsc`: Node won't strip types in
 ## 2026-12-08 — Audit shows how a change was made
 
 - Each change carries `changedVia`, the event log's "Changed via" label, next to `changedAt` and `changedBy`. Unleash's values stay untranslated. Rejected: `authMethod`, Unleash's API name, because the other fields on a change use the UI's labels.
+- `audit` also filters by `changedVia`. An Unleash that does not know the filter ignores it and answers with every change, so the tool fails rather than pass those off as the kinds asked. Rejected: dropping the changes that do not match, which leaves `total` and the pages counting changes the tool hid.
