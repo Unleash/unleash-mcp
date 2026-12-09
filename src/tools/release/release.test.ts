@@ -96,6 +96,7 @@ test('releases an existing flag, picking the same users as another flag', async 
 test('releases to several audiences', async () => {
   const release = createRelease(unleash);
   const beta = { field: 'userId', operator: 'IN' as const, values: ['1', '2'] };
+  const launched = { field: 'currentTime', operator: 'DATE_AFTER' as const, values: ['2026-12-01T00:00:00.000Z'] };
   const blue = { name: 'blue', payload: { type: 'string' as const, value: 'blue' } };
 
   const output = await release({
@@ -105,7 +106,7 @@ test('releases to several audiences', async () => {
     audience: {
       targets: [
         { name: 'Everyone', rollout: 50 },
-        { name: 'Beta testers', constraints: [beta], values: [blue] },
+        { name: 'Beta testers', constraints: [beta, launched], values: [blue] },
       ],
     },
   });
@@ -119,7 +120,7 @@ test('releases to several audiences', async () => {
       {
         name: 'Beta testers',
         rollout: 100,
-        constraints: [beta],
+        constraints: [beta, launched],
         values: [blue],
         stickiness: 'default',
         rolloutGroup: flag,

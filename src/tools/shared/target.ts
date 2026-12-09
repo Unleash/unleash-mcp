@@ -1,11 +1,9 @@
 import { z } from 'zod';
 
-const operators = [
-  'IN',
-  'NOT_IN',
-  'STR_ENDS_WITH',
-  'STR_STARTS_WITH',
-  'STR_CONTAINS',
+const multiValueOperators = ['IN', 'NOT_IN', 'STR_ENDS_WITH', 'STR_STARTS_WITH', 'STR_CONTAINS', 'IN_CIDR'] as const;
+
+// Unleash compares these against the one value in `value`, not `values`.
+const singleValueOperators = [
   'NUM_EQ',
   'NUM_GT',
   'NUM_GTE',
@@ -19,20 +17,30 @@ const operators = [
   'SEMVER_GTE',
   'SEMVER_LTE',
   'REGEX',
-  'IN_CIDR',
 ] as const;
 
-export const constraint = z.strictObject({
+export const isSingleValueOperator = (operator: string) =>
+  (singleValueOperators as readonly string[]).includes(operator);
+
+// Reads take what Unleash stored, which can hold several values for any operator.
+export const storedConstraint = z.strictObject({
   field: z.string().describe('Context field name, as a context fields search returns it, e.g. userId, email, appName'),
-  operator: z.enum(operators).describe('How the field is compared with the values'),
+  operator: z
+    .enum([...multiValueOperators, ...singleValueOperators])
+    .describe('How the field is compared with the values'),
   values: z
     .array(z.string())
     .min(1)
     .describe(
-      'Matches when the field matches any of them. On a field with legal values, only those, as a context field inspect lists them',
+      'Matches when the field matches any of them; exactly one for NUM_*, DATE_*, SEMVER_* and REGEX. On a field with legal values, only those, as a context field inspect lists them',
     ),
   inverted: z.boolean().optional().describe('Matches when the comparison does not'),
   caseInsensitive: z.boolean().optional().describe('Ignores case in string comparisons'),
+});
+
+export const constraint = storedConstraint.refine((c) => !isSingleValueOperator(c.operator) || c.values.length === 1, {
+  message: 'NUM_*, DATE_*, SEMVER_* and REGEX compare against exactly one value',
+  path: ['values'],
 });
 
 const value = z.strictObject({
@@ -90,6 +98,10 @@ export const target = z.strictObject({
     .describe(
       'Which draw decides who falls inside the rollout; the flag name when left out, or the one of a target to share with, as inspecting its flag shows it. Targets with the same rollout group and stickiness pick the same users at the same percentage, whether they are in one flag or in different flags. Changing it on a live target reshuffles who is in and, in a running experiment, who gets which value; do so only to reshuffle on purpose',
     ),
+});
+
+export const storedTarget = target.extend({
+  constraints: z.array(storedConstraint).optional().describe('All must match for a user to be in the audience'),
 });
 
 export type Target = z.infer<typeof target>;

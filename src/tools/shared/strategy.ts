@@ -1,4 +1,4 @@
-import type { Constraint, Target, Value } from './target.ts';
+import { type Constraint, isSingleValueOperator, type Target, type Value } from './target.ts';
 
 /** The share of a target's audience that gets the feature, 100 when the target leaves it out. */
 export const rolloutOf = (target: Target): number => target.rollout ?? 100;
@@ -54,7 +54,7 @@ const toVariants = (values: Value[], stickiness: string) =>
 export const toUnleashConstraint = (c: Constraint) => ({
   contextName: c.field,
   operator: c.operator,
-  values: c.values,
+  ...(isSingleValueOperator(c.operator) ? { value: c.values[0] } : { values: c.values }),
   inverted: c.inverted ?? false,
   caseInsensitive: c.caseInsensitive ?? false,
 });

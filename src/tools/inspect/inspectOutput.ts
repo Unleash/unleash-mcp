@@ -9,7 +9,7 @@ import { link } from '../shared/link.ts';
 import { parent } from '../shared/parent.ts';
 import { staleness } from '../shared/staleness.ts';
 import { tag } from '../shared/tag.ts';
-import { constraint, target } from '../shared/target.ts';
+import { storedConstraint, storedTarget } from '../shared/target.ts';
 
 const flagNaming = z.object({
   pattern: z.string().describe('JavaScript regular expression new flag names must match'),
@@ -43,7 +43,7 @@ const lifecycle = z.object({
   enteredAt: z.string().describe('ISO timestamp'),
 });
 
-const targets = z.array(target.required({ rollout: true, stickiness: true, rolloutGroup: true }));
+const targets = z.array(storedTarget.required({ rollout: true, stickiness: true, rolloutGroup: true }));
 
 const transition = z.discriminatedUnion('type', [
   z.object({ type: z.literal('time'), intervalMinutes: z.number() }),
@@ -126,7 +126,7 @@ const segment = z.object({
   name: z.string(),
   project: z.string().optional().describe('Set on a project segment; absent on a global one'),
   description: z.string().optional(),
-  constraints: z.array(constraint).describe('All must match for a user to be in the segment'),
+  constraints: z.array(storedConstraint).describe('All must match for a user to be in the segment'),
   createdAt: z.string().optional().describe('ISO timestamp'),
   createdBy: z.string().optional().describe('Email of the user who created the segment'),
   usedBy: z
@@ -170,7 +170,7 @@ const templateMilestone = z.object({
       'Set when a plan made from the template moves on from this milestone by itself, once the condition is met',
     ),
   targets: z
-    .array(target.required({ rollout: true, stickiness: true }))
+    .array(storedTarget.required({ rollout: true, stickiness: true }))
     .optional()
     .describe('Set when targets are included; the audiences this milestone gives the feature to'),
 });

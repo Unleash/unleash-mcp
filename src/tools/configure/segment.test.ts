@@ -83,7 +83,11 @@ test('replaces a segment', async () => {
     action: 'update',
     id,
     name: updated,
-    constraints: [{ field: 'userId', operator: 'IN', values: ['1', '2'] }],
+    constraints: [
+      { field: 'userId', operator: 'IN', values: ['1', '2'] },
+      { field: 'appVersion', operator: 'SEMVER_GTE', values: ['2.0.0'] },
+      { field: 'email', operator: 'REGEX', values: ['@example\\.com$'] },
+    ],
   });
 
   assert.deepEqual(output, { kind: 'applied' });

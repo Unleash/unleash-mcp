@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { failed } from '../shared/failed.ts';
-import { constraint } from '../shared/target.ts';
+import { storedConstraint } from '../shared/target.ts';
 
 const query = { flag: z.string(), environment: z.string() };
 
@@ -14,7 +14,7 @@ const conditions = z.object({
     .array(z.object({ id: z.number().int(), name: z.string() }))
     .optional()
     .describe('Their constraints, as a segment inspect shows them'),
-  constraints: z.array(constraint).optional(),
+  constraints: z.array(storedConstraint).optional(),
   rollout: z.number().optional().describe('Percentage of the audience that gets the feature, only when under 100'),
   stickiness: z
     .string()
