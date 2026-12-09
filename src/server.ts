@@ -42,7 +42,7 @@ import type { UnleashClient } from './unleash/client.ts';
 // Clients that defer tools show the agent only tool names and these instructions until it loads a tool.
 const outcomes: Record<ToolName, string> = {
   release:
-    'Turn a feature on or off in an environment: for everyone, a percentage, chosen audiences or segments, split across values, or through a release template or release plan milestone; a missing flag is created. For a permanent kill switch, use kill_switch; for an A/B test, use experiment.',
+    'Turn a feature on or off in an environment: for everyone, a percentage, from or until a date, chosen audiences or segments, split across values, or through a release template or release plan milestone; a missing flag is created. For a permanent kill switch, use kill_switch; for an A/B test, use experiment.',
   experiment:
     'Run an A/B test: split audiences across values such as control and treatment in an environment, with what keeps a user in their value, or stop it; a missing flag is created as an experiment reporting impressions, and Unleash does the split, not the measuring.',
   kill_switch:
