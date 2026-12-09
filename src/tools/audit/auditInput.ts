@@ -28,6 +28,13 @@ export const auditInput = {
     .describe(
       'Event types, as an event types search returns them; changes of any of them. An unknown type finds nothing',
     ),
+  changedVia: z
+    .array(z.enum(['mcp', 'personal', 'service-account']))
+    .min(1)
+    .optional()
+    .describe(
+      'Kinds of token, as changes report them in changedVia; changes made with any of them. Changes without changedVia are left out',
+    ),
   to: z.iso.date().optional().describe('Last day, YYYY-MM-DD in UTC, included; leave out for today'),
   days: z
     .number()

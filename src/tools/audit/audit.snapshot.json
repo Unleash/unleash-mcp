@@ -125,7 +125,7 @@
         {
           "statusCode": 200,
           "headers": {
-            "content-length": "1433",
+            "content-length": "1579",
             "content-security-policy": "frame-ancestors 'none'",
             "content-type": "application/json; charset=utf-8",
             "referrer-policy": "no-referrer",
@@ -136,7 +136,7 @@
             "x-frame-options": "DENY",
             "x-permitted-cross-domain-policies": "none"
           },
-          "body": "{\"environments\":[{\"name\":\"development\",\"lastSeenAt\":null,\"enabled\":true,\"yes\":0,\"no\":0,\"type\":\"development\",\"sortOrder\":2,\"strategies\":[{\"name\":\"flexibleRollout\",\"constraints\":[],\"variants\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"segments\":[],\"sortOrder\":0,\"id\":\"01M6JTJT4E70R2CMB80B9ZKGJ8\",\"title\":null,\"disabled\":false}],\"releasePlans\":[],\"safeguards\":[]},{\"name\":\"production\",\"lastSeenAt\":null,\"enabled\":false,\"yes\":0,\"no\":0,\"type\":\"production\",\"sortOrder\":8,\"strategies\":[],\"releasePlans\":[],\"safeguards\":[]}],\"name\":\"mcp-audited-flag\",\"favorite\":false,\"impressionData\":false,\"description\":null,\"project\":\"mcp-audit\",\"stale\":false,\"createdAt\":\"2026-11-04T08:25:04.880Z\",\"createdBy\":{\"id\":17,\"name\":\"Mateusz K\",\"imageUrl\":\"https://gravatar.com/avatar/e8d327dcf41886ecb46697dca53d391aa3aa448b72a63a9dd8382dc32cc1651c?s=42&d=retro&r=g\"},\"type\":\"release\",\"archived\":false,\"expectedLifetimeEndsAt\":\"2026-12-14T08:25:04.880Z\",\"dependencies\":[],\"children\":[],\"lifecycle\":{\"stage\":\"initial\",\"enteredStageAt\":\"2026-11-04T08:25:04.949Z\"},\"links\":[],\"collaborators\":{\"users\":[{\"id\":17,\"name\":\"Mateusz K\",\"imageUrl\":\"https://gravatar.com/avatar/e8d327dcf41886ecb46697dca53d391aa3aa448b72a63a9dd8382dc32cc1651c?s=42&d=retro&r=g\"},{\"id\":216,\"name\":\"Pere Picó Muntaner\",\"imageUrl\":\"https://gravatar.com/avatar/72d1b3f3544de8c3e2af4292591233792a811e523a508ac029aeb3bd1e82277c?s=42&d=retro&r=g\"}]}}",
+          "body": "{\"environments\":[{\"name\":\"development\",\"lastSeenAt\":null,\"enabled\":true,\"yes\":0,\"no\":0,\"type\":\"development\",\"sortOrder\":2,\"strategies\":[{\"name\":\"flexibleRollout\",\"constraints\":[],\"variants\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"segments\":[],\"sortOrder\":0,\"id\":\"01M9AM8K035RMK46QV5XY3G9B8\",\"title\":null,\"disabled\":false}],\"releasePlans\":[],\"safeguards\":[]},{\"name\":\"production\",\"lastSeenAt\":null,\"enabled\":false,\"yes\":0,\"no\":0,\"type\":\"production\",\"sortOrder\":8,\"strategies\":[],\"releasePlans\":[],\"safeguards\":[]}],\"name\":\"mcp-audited-flag\",\"favorite\":false,\"impressionData\":false,\"description\":null,\"project\":\"mcp-audit\",\"stale\":false,\"createdAt\":\"2026-12-08T10:47:48.781Z\",\"createdBy\":{\"id\":205,\"name\":\"Gergo\",\"imageUrl\":\"https://gravatar.com/avatar/d6b22606369203697349de47b445a3d2185fee593f339105cb701c17209aab93?s=42&d=retro&r=g\"},\"type\":\"release\",\"archived\":false,\"expectedLifetimeEndsAt\":\"2027-01-17T10:47:48.781Z\",\"dependencies\":[],\"children\":[],\"lifecycle\":{\"stage\":\"initial\",\"enteredStageAt\":\"2026-12-08T10:47:49.089Z\"},\"links\":[],\"collaborators\":{\"users\":[{\"id\":205,\"name\":\"Gergo\",\"imageUrl\":\"https://gravatar.com/avatar/d6b22606369203697349de47b445a3d2185fee593f339105cb701c17209aab93?s=42&d=retro&r=g\"},{\"id\":216,\"name\":\"Pere Picó Muntaner\",\"imageUrl\":\"https://gravatar.com/avatar/72d1b3f3544de8c3e2af4292591233792a811e523a508ac029aeb3bd1e82277c?s=42&d=retro&r=g\"},{\"id\":17,\"name\":\"Mateusz K\",\"imageUrl\":\"https://gravatar.com/avatar/e8d327dcf41886ecb46697dca53d391aa3aa448b72a63a9dd8382dc32cc1651c?s=42&d=retro&r=g\"}]}}",
           "trailers": {}
         },
         {
@@ -161,11 +161,11 @@
     }
   },
   {
-    "hash": "JnarHYAOzDK78DJ5s387N6nDej5FovrsIVqS951Rwt4",
+    "hash": "-5C7WYKppOgDtUnv4mnWDhWdpqHjVQ_76vlRCXmm97U",
     "snapshot": {
       "request": {
         "method": "GET",
-        "url": "https://sandbox.getunleash.io/enterprise/api/admin/search/events?feature=IS_ANY_OF%3Amcp-audited-flag&from=IS%3A2026-11-11&to=IS%3A2026-11-12&offset=0&limit=25",
+        "url": "https://sandbox.getunleash.io/enterprise/api/admin/search/events?feature=IS_ANY_OF%3Amcp-audited-flag&authMethod=IS_ANY_OF%3Amcp&from=IS%3A2026-12-07&to=IS%3A2026-12-08&offset=0&limit=25",
         "headers": {
           "accept-encoding": "identity",
           "accept": "*/*",
@@ -179,7 +179,7 @@
         {
           "statusCode": 200,
           "headers": {
-            "content-length": "3706",
+            "content-length": "23",
             "content-security-policy": "frame-ancestors 'none'",
             "content-type": "application/json; charset=utf-8",
             "referrer-policy": "no-referrer",
@@ -190,7 +190,7 @@
             "x-frame-options": "DENY",
             "x-permitted-cross-domain-policies": "none"
           },
-          "body": "{\"events\":[{\"id\":84062,\"type\":\"feature-environment-enabled\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:07.362Z\",\"createdByUserId\":216,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M77NFT624E4QT100R39157EJ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag enabled\",\"summary\":\"**user-72d1b3@example.com** enabled **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":84061,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:07.362Z\",\"createdByUserId\":216,\"data\":{\"id\":\"01M77NFT7AXEZ4ZN2E43V095ZJ\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M77NFT624E4QT100R39157EJ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-72d1b3@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":84060,\"type\":\"feature-created\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:07.164Z\",\"createdByUserId\":216,\"data\":{\"name\":\"mcp-audited-flag\",\"description\":null,\"type\":\"release\",\"project\":\"mcp-audit\",\"stale\":false,\"createdAt\":\"2026-11-12T10:40:07.164Z\",\"impressionData\":false,\"archived\":false},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M77NFSZXFQXVZH9547R70D7Z\",\"ip\":\"192.0.2.1\",\"label\":\"Flag created\",\"summary\":\"**user-72d1b3@example.com** created **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":84055,\"type\":\"feature-deleted\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:06.617Z\",\"createdByUserId\":216,\"data\":null,\"preData\":{\"name\":\"mcp-audited-flag\",\"type\":\"release\",\"stale\":false,\"project\":\"mcp-audit\",\"archived\":true,\"createdAt\":\"2026-11-04T08:25:04.880Z\",\"archivedAt\":\"2026-11-12T10:40:06.529Z\",\"description\":null,\"impressionData\":false},\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M77NFSETF7XS95TETSBD07VX\",\"ip\":\"192.0.2.1\",\"label\":\"Flag deleted\",\"summary\":\"**user-72d1b3@example.com** deleted **mcp-audited-flag** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":84054,\"type\":\"feature-archived\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:06.513Z\",\"createdByUserId\":216,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M77NFSBJ4DPZA9S5CNV9GVQJ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag archived\",\"summary\":\"**user-72d1b3@example.com** archived **mcp-audited-flag** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"}],\"total\":5}",
+          "body": "{\"events\":[],\"total\":0}",
           "trailers": {}
         }
       ],
@@ -198,11 +198,11 @@
     }
   },
   {
-    "hash": "idlKzGe-TjSudf0P4tOrjGNOXN5KfZih2-aLxuF4zzw",
+    "hash": "88VtNF8ro8DIJhWIT62f0-ApBy2N8G56FYQclCz45W0",
     "snapshot": {
       "request": {
         "method": "GET",
-        "url": "https://sandbox.getunleash.io/enterprise/api/admin/search/events?feature=IS_ANY_OF%3Amcp-audited-flag&type=IS_ANY_OF%3Afeature-strategy-add&from=IS%3A2026-11-11&to=IS%3A2026-11-12&offset=0&limit=25",
+        "url": "https://sandbox.getunleash.io/enterprise/api/admin/search/events?feature=IS_ANY_OF%3Amcp-audited-flag&from=IS%3A2026-12-07&to=IS%3A2026-12-08&offset=0&limit=25",
         "headers": {
           "accept-encoding": "identity",
           "accept": "*/*",
@@ -216,7 +216,7 @@
         {
           "statusCode": 200,
           "headers": {
-            "content-length": "957",
+            "content-length": "7521",
             "content-security-policy": "frame-ancestors 'none'",
             "content-type": "application/json; charset=utf-8",
             "referrer-policy": "no-referrer",
@@ -227,24 +227,7 @@
             "x-frame-options": "DENY",
             "x-permitted-cross-domain-policies": "none"
           },
-          "body": "{\"events\":[{\"id\":84061,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:07.362Z\",\"createdByUserId\":216,\"data\":{\"id\":\"01M77NFT7AXEZ4ZN2E43V095ZJ\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M77NFT624E4QT100R39157EJ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-72d1b3@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"}],\"total\":1}",
-          "trailers": {}
-        },
-        {
-          "statusCode": 200,
-          "headers": {
-            "content-length": "957",
-            "content-security-policy": "frame-ancestors 'none'",
-            "content-type": "application/json; charset=utf-8",
-            "referrer-policy": "no-referrer",
-            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
-            "vary": "Accept-Encoding",
-            "x-content-type-options": "nosniff",
-            "x-download-options": "noopen",
-            "x-frame-options": "DENY",
-            "x-permitted-cross-domain-policies": "none"
-          },
-          "body": "{\"events\":[{\"id\":84061,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:07.362Z\",\"createdByUserId\":216,\"data\":{\"id\":\"01M77NFT7AXEZ4ZN2E43V095ZJ\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M77NFT624E4QT100R39157EJ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-72d1b3@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"}],\"total\":1}",
+          "body": "{\"events\":[{\"id\":85180,\"type\":\"feature-environment-enabled\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.497Z\",\"createdByUserId\":205,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9ASV0F92JH9K9Q7PA73DXEV\",\"ip\":\"192.0.2.1\",\"label\":\"Flag enabled\",\"summary\":\"**user-d6b226@example.com** enabled **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85179,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.497Z\",\"createdByUserId\":205,\"data\":{\"id\":\"01M9ASV0G62XWCRA0C3699VS53\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9ASV0F92JH9K9Q7PA73DXEV\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-d6b226@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85178,\"type\":\"feature-created\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.320Z\",\"createdByUserId\":205,\"data\":{\"name\":\"mcp-audited-flag\",\"description\":null,\"type\":\"release\",\"project\":\"mcp-audit\",\"stale\":false,\"createdAt\":\"2026-12-08T12:25:15.320Z\",\"impressionData\":false,\"archived\":false},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M9ASV09R4DA764ZHVNX2TVRW\",\"ip\":\"192.0.2.1\",\"label\":\"Flag created\",\"summary\":\"**user-d6b226@example.com** created **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85173,\"type\":\"feature-deleted\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:14.661Z\",\"createdByUserId\":205,\"data\":null,\"preData\":{\"name\":\"mcp-audited-flag\",\"type\":\"release\",\"stale\":false,\"project\":\"mcp-audit\",\"archived\":true,\"createdAt\":\"2026-12-08T10:47:48.781Z\",\"archivedAt\":\"2026-12-08T12:25:14.557Z\",\"description\":null,\"impressionData\":false},\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M9ASTZN5FT7K4GY39MDVMZEP\",\"ip\":\"192.0.2.1\",\"label\":\"Flag deleted\",\"summary\":\"**user-d6b226@example.com** deleted **mcp-audited-flag** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85172,\"type\":\"feature-archived\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:14.538Z\",\"createdByUserId\":205,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M9ASTZHC1980EKYB7W2GBCB0\",\"ip\":\"192.0.2.1\",\"label\":\"Flag archived\",\"summary\":\"**user-d6b226@example.com** archived **mcp-audited-flag** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85171,\"type\":\"feature-environment-enabled\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.970Z\",\"createdByUserId\":205,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JZAD57H17TB4TSNHTGG\",\"ip\":\"192.0.2.1\",\"label\":\"Flag enabled\",\"summary\":\"**user-d6b226@example.com** enabled **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85170,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.970Z\",\"createdByUserId\":205,\"data\":{\"id\":\"01M9AM8K035RMK46QV5XY3G9B8\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JZAD57H17TB4TSNHTGG\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-d6b226@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85169,\"type\":\"feature-created\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.781Z\",\"createdByUserId\":205,\"data\":{\"name\":\"mcp-audited-flag\",\"description\":null,\"type\":\"release\",\"project\":\"mcp-audit\",\"stale\":false,\"createdAt\":\"2026-12-08T10:47:48.781Z\",\"impressionData\":false,\"archived\":false},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JSDMFD6EFGXKERSN7HZ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag created\",\"summary\":\"**user-d6b226@example.com** created **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85164,\"type\":\"feature-deleted\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:47.913Z\",\"createdByUserId\":205,\"data\":null,\"preData\":{\"name\":\"mcp-audited-flag\",\"type\":\"release\",\"stale\":false,\"project\":\"mcp-audit\",\"archived\":true,\"createdAt\":\"2026-11-12T10:40:07.164Z\",\"archivedAt\":\"2026-12-08T10:47:47.806Z\",\"description\":null,\"impressionData\":false},\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M9AM8HY9E0J076Q0KFJCB6HJ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag deleted\",\"summary\":\"**user-d6b226@example.com** deleted **mcp-audited-flag** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85163,\"type\":\"feature-archived\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:47.789Z\",\"createdByUserId\":205,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":null,\"groupType\":\"transaction\",\"groupId\":\"01M9AM8HTEFN3MAC50KNGG0DGG\",\"ip\":\"192.0.2.1\",\"label\":\"Flag archived\",\"summary\":\"**user-d6b226@example.com** archived **mcp-audited-flag** in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"}],\"total\":10}",
           "trailers": {}
         }
       ],
@@ -252,11 +235,11 @@
     }
   },
   {
-    "hash": "vg3yq2rxlsTFSm39ci89Sj56awKkI4c4m2FtxlTrevI",
+    "hash": "dVfHLFjeVLmlwSSwYDx-3zhNzEDKWrM4j4WJbvZ1LiA",
     "snapshot": {
       "request": {
         "method": "GET",
-        "url": "https://sandbox.getunleash.io/enterprise/api/admin/search/events?project=IS_ANY_OF%3Amcp-audit&environment=IS_ANY_OF%3Adevelopment%2Cproduction&from=IS%3A2026-11-10&to=IS%3A2026-11-12&offset=0&limit=25",
+        "url": "https://sandbox.getunleash.io/enterprise/api/admin/search/events?feature=IS_ANY_OF%3Amcp-audited-flag&type=IS_ANY_OF%3Afeature-strategy-add&from=IS%3A2026-12-07&to=IS%3A2026-12-08&offset=0&limit=25",
         "headers": {
           "accept-encoding": "identity",
           "accept": "*/*",
@@ -270,7 +253,7 @@
         {
           "statusCode": 200,
           "headers": {
-            "content-length": "2840",
+            "content-length": "1918",
             "content-security-policy": "frame-ancestors 'none'",
             "content-type": "application/json; charset=utf-8",
             "referrer-policy": "no-referrer",
@@ -281,7 +264,61 @@
             "x-frame-options": "DENY",
             "x-permitted-cross-domain-policies": "none"
           },
-          "body": "{\"events\":[{\"id\":84062,\"type\":\"feature-environment-enabled\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:07.362Z\",\"createdByUserId\":216,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M77NFT624E4QT100R39157EJ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag enabled\",\"summary\":\"**user-72d1b3@example.com** enabled **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":84061,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:07.362Z\",\"createdByUserId\":216,\"data\":{\"id\":\"01M77NFT7AXEZ4ZN2E43V095ZJ\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M77NFT624E4QT100R39157EJ\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-72d1b3@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":84059,\"type\":\"change-request-configuration-updated\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:07.018Z\",\"createdByUserId\":216,\"data\":{\"changeRequestEnabled\":true,\"requiredApprovals\":1},\"preData\":{\"requiredApprovals\":null,\"changeRequestEnabled\":false},\"tags\":[],\"featureName\":null,\"project\":\"mcp-audit\",\"environment\":\"production\",\"groupType\":\"transaction\",\"groupId\":\"01M77NFSVBTBEDAJZ5VG5Q58ZV\",\"ip\":\"192.0.2.1\",\"label\":\"change-request-configuration-updated\",\"summary\":\"**user-72d1b3@example.com** triggered **change-request-configuration-updated**\"},{\"id\":84058,\"type\":\"change-request-configuration-updated\",\"createdBy\":\"user-72d1b3@example.com\",\"createdAt\":\"2026-11-12T10:40:06.923Z\",\"createdByUserId\":216,\"data\":{\"changeRequestEnabled\":false,\"requiredApprovals\":1},\"preData\":{\"requiredApprovals\":null,\"changeRequestEnabled\":false},\"tags\":[],\"featureName\":null,\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M77NFSRC9D03TQHVNMB1V172\",\"ip\":\"192.0.2.1\",\"label\":\"change-request-configuration-updated\",\"summary\":\"**user-72d1b3@example.com** triggered **change-request-configuration-updated**\"}],\"total\":4}",
+          "body": "{\"events\":[{\"id\":85179,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.497Z\",\"createdByUserId\":205,\"data\":{\"id\":\"01M9ASV0G62XWCRA0C3699VS53\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9ASV0F92JH9K9Q7PA73DXEV\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-d6b226@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85170,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.970Z\",\"createdByUserId\":205,\"data\":{\"id\":\"01M9AM8K035RMK46QV5XY3G9B8\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JZAD57H17TB4TSNHTGG\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-d6b226@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"}],\"total\":2}",
+          "trailers": {}
+        },
+        {
+          "statusCode": 200,
+          "headers": {
+            "content-length": "1918",
+            "content-security-policy": "frame-ancestors 'none'",
+            "content-type": "application/json; charset=utf-8",
+            "referrer-policy": "no-referrer",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "x-download-options": "noopen",
+            "x-frame-options": "DENY",
+            "x-permitted-cross-domain-policies": "none"
+          },
+          "body": "{\"events\":[{\"id\":85179,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.497Z\",\"createdByUserId\":205,\"data\":{\"id\":\"01M9ASV0G62XWCRA0C3699VS53\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9ASV0F92JH9K9Q7PA73DXEV\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-d6b226@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85170,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.970Z\",\"createdByUserId\":205,\"data\":{\"id\":\"01M9AM8K035RMK46QV5XY3G9B8\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JZAD57H17TB4TSNHTGG\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-d6b226@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"}],\"total\":2}",
+          "trailers": {}
+        }
+      ],
+      "callCount": 0
+    }
+  },
+  {
+    "hash": "a7Tbx41wRhLeRuINdc-BfocSN80AQAYOUezefoUcYBE",
+    "snapshot": {
+      "request": {
+        "method": "GET",
+        "url": "https://sandbox.getunleash.io/enterprise/api/admin/search/events?project=IS_ANY_OF%3Amcp-audit&environment=IS_ANY_OF%3Adevelopment%2Cproduction&from=IS%3A2026-12-06&to=IS%3A2026-12-08&offset=0&limit=25",
+        "headers": {
+          "accept-encoding": "identity",
+          "accept": "*/*",
+          "accept-language": "*",
+          "sec-fetch-mode": "cors",
+          "user-agent": "node"
+        },
+        "body": ""
+      },
+      "responses": [
+        {
+          "statusCode": 200,
+          "headers": {
+            "content-length": "5762",
+            "content-security-policy": "frame-ancestors 'none'",
+            "content-type": "application/json; charset=utf-8",
+            "referrer-policy": "no-referrer",
+            "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+            "vary": "Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "x-download-options": "noopen",
+            "x-frame-options": "DENY",
+            "x-permitted-cross-domain-policies": "none"
+          },
+          "body": "{\"events\":[{\"id\":85180,\"type\":\"feature-environment-enabled\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.497Z\",\"createdByUserId\":205,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9ASV0F92JH9K9Q7PA73DXEV\",\"ip\":\"192.0.2.1\",\"label\":\"Flag enabled\",\"summary\":\"**user-d6b226@example.com** enabled **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85179,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.497Z\",\"createdByUserId\":205,\"data\":{\"id\":\"01M9ASV0G62XWCRA0C3699VS53\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9ASV0F92JH9K9Q7PA73DXEV\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-d6b226@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85177,\"type\":\"change-request-configuration-updated\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.175Z\",\"createdByUserId\":205,\"data\":{\"changeRequestEnabled\":true,\"requiredApprovals\":1},\"preData\":{\"requiredApprovals\":null,\"changeRequestEnabled\":false},\"tags\":[],\"featureName\":null,\"project\":\"mcp-audit\",\"environment\":\"production\",\"groupType\":\"transaction\",\"groupId\":\"01M9ASV058RGV33F51RJ2S2V0M\",\"ip\":\"192.0.2.1\",\"label\":\"change-request-configuration-updated\",\"summary\":\"**user-d6b226@example.com** triggered **change-request-configuration-updated**\"},{\"id\":85176,\"type\":\"change-request-configuration-updated\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T12:25:15.090Z\",\"createdByUserId\":205,\"data\":{\"changeRequestEnabled\":false,\"requiredApprovals\":1},\"preData\":{\"requiredApprovals\":null,\"changeRequestEnabled\":false},\"tags\":[],\"featureName\":null,\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9ASV02PX3CAZT576NDE2DV9\",\"ip\":\"192.0.2.1\",\"label\":\"change-request-configuration-updated\",\"summary\":\"**user-d6b226@example.com** triggered **change-request-configuration-updated**\"},{\"id\":85171,\"type\":\"feature-environment-enabled\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.970Z\",\"createdByUserId\":205,\"data\":null,\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JZAD57H17TB4TSNHTGG\",\"ip\":\"192.0.2.1\",\"label\":\"Flag enabled\",\"summary\":\"**user-d6b226@example.com** enabled **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85170,\"type\":\"feature-strategy-add\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.970Z\",\"createdByUserId\":205,\"data\":{\"id\":\"01M9AM8K035RMK46QV5XY3G9B8\",\"name\":\"flexibleRollout\",\"title\":null,\"disabled\":false,\"constraints\":[],\"parameters\":{\"groupId\":\"mcp-audited-flag\",\"rollout\":\"100\",\"stickiness\":\"default\"},\"variants\":[],\"sortOrder\":0,\"segments\":[]},\"preData\":null,\"tags\":[],\"featureName\":\"mcp-audited-flag\",\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JZAD57H17TB4TSNHTGG\",\"ip\":\"192.0.2.1\",\"label\":\"Flag strategy added\",\"summary\":\"**user-d6b226@example.com** added strategy **flexibleRollout** to **[mcp-audited-flag](https://sandbox.getunleash.io/enterprise/projects/mcp-audit/features/mcp-audited-flag)** for the **development** environment in project **[mcp-audit](https://sandbox.getunleash.io/enterprise/projects/mcp-audit)**\"},{\"id\":85168,\"type\":\"change-request-configuration-updated\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.634Z\",\"createdByUserId\":205,\"data\":{\"changeRequestEnabled\":true,\"requiredApprovals\":1},\"preData\":{\"requiredApprovals\":null,\"changeRequestEnabled\":false},\"tags\":[],\"featureName\":null,\"project\":\"mcp-audit\",\"environment\":\"production\",\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JMT9G4CJFW7KADF6E34\",\"ip\":\"192.0.2.1\",\"label\":\"change-request-configuration-updated\",\"summary\":\"**user-d6b226@example.com** triggered **change-request-configuration-updated**\"},{\"id\":85167,\"type\":\"change-request-configuration-updated\",\"createdBy\":\"user-d6b226@example.com\",\"createdAt\":\"2026-12-08T10:47:48.535Z\",\"createdByUserId\":205,\"data\":{\"changeRequestEnabled\":false,\"requiredApprovals\":1},\"preData\":{\"requiredApprovals\":null,\"changeRequestEnabled\":false},\"tags\":[],\"featureName\":null,\"project\":\"mcp-audit\",\"environment\":\"development\",\"groupType\":\"transaction\",\"groupId\":\"01M9AM8JHW9VY0585QNJDANCZ3\",\"ip\":\"192.0.2.1\",\"label\":\"change-request-configuration-updated\",\"summary\":\"**user-d6b226@example.com** triggered **change-request-configuration-updated**\"}],\"total\":8}",
           "trailers": {}
         }
       ],
@@ -344,7 +381,7 @@
         {
           "statusCode": 200,
           "headers": {
-            "content-length": "903",
+            "content-length": "900",
             "content-security-policy": "frame-ancestors 'none'",
             "content-type": "application/json; charset=utf-8",
             "referrer-policy": "no-referrer",
@@ -355,7 +392,7 @@
             "x-frame-options": "DENY",
             "x-permitted-cross-domain-policies": "none"
           },
-          "body": "{\"features\":[{\"type\":\"release\",\"description\":null,\"project\":\"mcp-audit\",\"favorite\":false,\"name\":\"mcp-audited-flag\",\"createdAt\":\"2026-11-04T08:25:04.880Z\",\"stale\":false,\"archivedAt\":null,\"impressionData\":false,\"dependencyType\":null,\"environments\":[{\"name\":\"development\",\"enabled\":true,\"type\":\"development\",\"sortOrder\":2,\"variantCount\":0,\"lastSeenAt\":null,\"hasStrategies\":true,\"hasEnabledStrategies\":true,\"yes\":0,\"no\":0,\"changeRequestIds\":[]},{\"name\":\"production\",\"enabled\":false,\"type\":\"production\",\"sortOrder\":8,\"variantCount\":0,\"lastSeenAt\":null,\"hasStrategies\":false,\"hasEnabledStrategies\":false,\"yes\":0,\"no\":0,\"changeRequestIds\":[]}],\"segments\":[],\"createdBy\":{\"id\":17,\"name\":\"Mateusz K\",\"imageUrl\":\"https://gravatar.com/avatar/e8d327dcf41886ecb46697dca53d391aa3aa448b72a63a9dd8382dc32cc1651c?s=42&d=retro&r=g\"},\"lifecycle\":{\"stage\":\"initial\",\"enteredStageAt\":\"2026-11-04T08:25:04.949Z\"}}],\"total\":1}",
+          "body": "{\"features\":[{\"type\":\"release\",\"description\":null,\"project\":\"mcp-audit\",\"favorite\":false,\"name\":\"mcp-audited-flag\",\"createdAt\":\"2026-12-08T10:47:48.781Z\",\"stale\":false,\"archivedAt\":null,\"impressionData\":false,\"dependencyType\":null,\"environments\":[{\"name\":\"development\",\"enabled\":true,\"type\":\"development\",\"sortOrder\":2,\"variantCount\":0,\"lastSeenAt\":null,\"hasStrategies\":true,\"hasEnabledStrategies\":true,\"yes\":0,\"no\":0,\"changeRequestIds\":[]},{\"name\":\"production\",\"enabled\":false,\"type\":\"production\",\"sortOrder\":8,\"variantCount\":0,\"lastSeenAt\":null,\"hasStrategies\":false,\"hasEnabledStrategies\":false,\"yes\":0,\"no\":0,\"changeRequestIds\":[]}],\"segments\":[],\"createdBy\":{\"id\":205,\"name\":\"Gergo\",\"imageUrl\":\"https://gravatar.com/avatar/d6b22606369203697349de47b445a3d2185fee593f339105cb701c17209aab93?s=42&d=retro&r=g\"},\"lifecycle\":{\"stage\":\"initial\",\"enteredStageAt\":\"2026-12-08T10:47:49.089Z\"}}],\"total\":1}",
           "trailers": {}
         }
       ],
@@ -381,7 +418,7 @@
         {
           "statusCode": 200,
           "headers": {
-            "content-length": "841",
+            "content-length": "827",
             "content-security-policy": "frame-ancestors 'none'",
             "content-type": "application/json; charset=utf-8",
             "referrer-policy": "no-referrer",
@@ -392,7 +429,7 @@
             "x-frame-options": "DENY",
             "x-permitted-cross-domain-policies": "none"
           },
-          "body": "{\"features\":[{\"type\":\"release\",\"description\":null,\"project\":\"mcp-audit\",\"favorite\":false,\"name\":\"mcp-audited-flag\",\"createdAt\":\"2026-11-12T10:40:07.164Z\",\"stale\":false,\"archivedAt\":null,\"impressionData\":false,\"dependencyType\":null,\"environments\":[{\"name\":\"development\",\"enabled\":false,\"type\":\"development\",\"sortOrder\":2,\"variantCount\":0,\"lastSeenAt\":null,\"hasStrategies\":false,\"hasEnabledStrategies\":false,\"yes\":0,\"no\":0,\"changeRequestIds\":[]},{\"name\":\"production\",\"enabled\":false,\"type\":\"production\",\"sortOrder\":8,\"variantCount\":0,\"lastSeenAt\":null,\"hasStrategies\":false,\"hasEnabledStrategies\":false,\"yes\":0,\"no\":0,\"changeRequestIds\":[]}],\"segments\":[],\"createdBy\":{\"id\":216,\"name\":\"Pere Picó Muntaner\",\"imageUrl\":\"https://gravatar.com/avatar/72d1b3f3544de8c3e2af4292591233792a811e523a508ac029aeb3bd1e82277c?s=42&d=retro&r=g\"}}],\"total\":1}",
+          "body": "{\"features\":[{\"type\":\"release\",\"description\":null,\"project\":\"mcp-audit\",\"favorite\":false,\"name\":\"mcp-audited-flag\",\"createdAt\":\"2026-12-08T12:25:15.320Z\",\"stale\":false,\"archivedAt\":null,\"impressionData\":false,\"dependencyType\":null,\"environments\":[{\"name\":\"development\",\"enabled\":false,\"type\":\"development\",\"sortOrder\":2,\"variantCount\":0,\"lastSeenAt\":null,\"hasStrategies\":false,\"hasEnabledStrategies\":false,\"yes\":0,\"no\":0,\"changeRequestIds\":[]},{\"name\":\"production\",\"enabled\":false,\"type\":\"production\",\"sortOrder\":8,\"variantCount\":0,\"lastSeenAt\":null,\"hasStrategies\":false,\"hasEnabledStrategies\":false,\"yes\":0,\"no\":0,\"changeRequestIds\":[]}],\"segments\":[],\"createdBy\":{\"id\":205,\"name\":\"Gergo\",\"imageUrl\":\"https://gravatar.com/avatar/d6b22606369203697349de47b445a3d2185fee593f339105cb701c17209aab93?s=42&d=retro&r=g\"}}],\"total\":1}",
           "trailers": {}
         }
       ],
@@ -508,7 +545,7 @@
             "x-frame-options": "DENY",
             "x-permitted-cross-domain-policies": "none"
           },
-          "body": "{\"name\":\"mcp-audited-flag\",\"description\":null,\"type\":\"release\",\"project\":\"mcp-audit\",\"stale\":false,\"createdAt\":\"2026-11-12T10:40:07.164Z\",\"impressionData\":false,\"archived\":false}",
+          "body": "{\"name\":\"mcp-audited-flag\",\"description\":null,\"type\":\"release\",\"project\":\"mcp-audit\",\"stale\":false,\"createdAt\":\"2026-12-08T12:25:15.320Z\",\"impressionData\":false,\"archived\":false}",
           "trailers": {}
         }
       ],
