@@ -75,7 +75,7 @@ test('acts in Unleash as the caller, with the auth the host forwards', async (t)
   });
 });
 
-test('tells Unleash its requests come from the MCP', async (t) => {
+test('tells Unleash its requests come from the remote MCP', async (t) => {
   const { client, stub, close } = await connect({ feedbackConsent: 'denied' });
   t.after(close);
   stub
@@ -83,7 +83,7 @@ test('tells Unleash its requests come from the MCP', async (t) => {
       path: '/api/admin/projects',
       query: { view: 'core' },
       method: 'GET',
-      headers: { 'unleash-appname': 'unleash-mcp', 'user-agent': `unleash-mcp/${pkg.version}` },
+      headers: { 'unleash-appname': 'unleash-mcp', 'user-agent': `unleash-mcp-remote/${pkg.version}` },
     })
     .reply(200, { version: 1, projects: [{ id: 'web', name: 'Web' }] });
 
