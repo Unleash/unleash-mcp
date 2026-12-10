@@ -576,3 +576,7 @@ The published package ships JavaScript built by `tsc`: Node won't strip types in
 
 - Each change carries `changedVia`, the event log's "Changed via" label, next to `changedAt` and `changedBy`. Unleash's values stay untranslated. Rejected: `authMethod`, Unleash's API name, because the other fields on a change use the UI's labels.
 - `audit` also filters by `changedVia`. An Unleash that does not know the filter ignores it and answers with every change, so the tool fails rather than pass those off as the kinds asked. Rejected: dropping the changes that do not match, which leaves `total` and the pages counting changes the tool hid.
+
+## 2026-12-10 — The remote server names itself apart
+
+- The remote server sends `user-agent: unleash-mcp-remote/<version>`, the stdio server keeps `unleash-mcp/<version>`, so access logs count local and remote MCP use apart. Both keep the app name `unleash-mcp`, so Unleash still labels all MCP traffic as one app. Supersedes the remote server's user agent in Requests name the MCP (2026-12-08). Rejected: `unleash-mcp/<version> (remote)`, which an `unleash-mcp/<digit>` match still counts as local; telling them apart by token type, because MCP tokens may become something users create for a local MCP; and by network, which depends on where Unleash runs.

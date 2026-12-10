@@ -32,7 +32,12 @@ export const createRemoteHandler =
   async (req, res, { authHeaders, parsedBody }) => {
     const unleash = createUnleashClient({
       baseUrl,
-      headers: { ...identifyingHeaders(pkg.version), ...authHeaders },
+      // Its own user agent, so access logs tell remote MCP use apart from the MCP people run themselves.
+      headers: {
+        ...identifyingHeaders(pkg.version),
+        'user-agent': `unleash-mcp-remote/${pkg.version}`,
+        ...authHeaders,
+      },
       fetch,
     });
     const sendFeedback =
